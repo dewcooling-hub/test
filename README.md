@@ -1,1096 +1,703 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SIAM ROYAL BETTA - ฟาร์มปลากัดสวยงามคัดเกรด</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Prompt', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #EEF4FB;
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.14), transparent 36%),
-                radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.15), transparent 34%),
-                radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10), transparent 40%);
-        }
-        .betta-card {
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-        .betta-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 32px -12px rgba(15, 23, 42, 0.18);
-            border-color: #3B82F6;
-        }
-        .shine-btn {
-            position: relative;
-            overflow: hidden;
-        }
-        .shine-btn::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.55s ease;
-        }
-        .shine-btn:hover::after {
-            left: 140%;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betta Studio | Curated Ornamental Betta Fish</title>
+<meta name="description" content="คัดสรรปลากัดคุณภาพ ตรวจสอบรูปและคลิปก่อนตัดสินใจ สั่งซื้อง่ายผ่าน LINE และ WhatsApp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#091928;
+  --navy:#102942;
+  --sea:#8c6219;
+  --sea2:#d4a24c;
+  --mint:#f2ede2;
+  --sand:#f7f5f0;
+  --card:#ffffff;
+  --line:#e2e8ec;
+  --dim:#566b78;
+  --ok:#0f9d68;
+  --warn:#d98a08;
+  --bad:#8b97a0;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Prompt",system-ui,"Noto Sans Thai",sans-serif;color:var(--ink);background:var(--sand);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:25;background:rgba(247,245,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-weight:700;font-size:19px;display:flex;gap:10px;align-items:center;letter-spacing:.02em}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--sea2);display:inline-block}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--dim)}
+nav ul a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-switch{display:inline-flex;background:#e8ecee;padding:3px;border-radius:999px;border:1px solid #d5dde2}
+.lang-btn{border:0;background:transparent;padding:5px 11px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--dim);cursor:pointer;transition:background .15s,color .15s}
+.lang-btn.on{background:var(--ink);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:14.5px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:#06c755;color:#fff;box-shadow:0 8px 20px rgba(6,199,85,.24)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 480px at 85% 15%,rgba(212,162,76,.18) 0%,transparent 60%),linear-gradient(160deg,#071422 0%,#0e253b 58%,#143552 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:34px;align-items:center;padding-top:66px;padding-bottom:98px}
+.chip{display:inline-block;padding:5px 15px;border-radius:999px;background:rgba(230,194,122,.14);border:1px solid rgba(230,194,122,.35);color:#f0d295;font-size:12.5px;font-weight:600;letter-spacing:.1em}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.18;margin:16px 0 10px;font-weight:700}
+.hero h1 em{font-style:normal;color:#e6c27a}
+.en-lead{font-size:17px;color:#e6c27a;font-weight:500;margin:0 0 14px}
+.hero p{font-size:16px;color:#c9d6df;max-width:540px;margin:0 0 26px}
+.hero p span.sub-en{display:block;font-size:14.5px;color:#9eb3c2;margin-top:6px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:8px;font-size:14.5px;color:#e2ebf0}
+.trust li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d4a24c;margin-right:10px}
+.trust li span{color:#9eb3c2;font-size:13px;margin-left:6px}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px}
+
+/* tank */
+.hero-art{position:relative}
+.tank{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(230,194,122,.35);box-shadow:0 28px 60px rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tank>svg{width:100%;height:auto;display:block}
+.bob{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.bub2{animation:rise2 8s linear infinite}
+@keyframes rise2{from{transform:translateY(0);opacity:.8}to{transform:translateY(-300px);opacity:0}}
+.tl{transform-box:fill-box;transform-origin:0% 50%;animation:wag .45s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.card .tl{animation-play-state:paused}.card:hover .tl{animation-play-state:running}
+.fz{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}.fi{width:100%;height:100%}.fz svg{width:100%;height:100%;display:block;overflow:visible}
+.pel{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:#e6c27a;box-shadow:0 0 8px #e6c27a;pointer-events:none}
+.pop{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid rgba(255,255,255,.75);animation:pop .6s ease-out forwards;pointer-events:none}
+@keyframes pop{to{transform:scale(2.8);opacity:0}}
+.hint{position:absolute;left:14px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px);transition:opacity .5s;pointer-events:none}
+
+/* sections */
+section{padding:72px 0}
+.eyebrow{color:var(--sea);font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(25px,3.2vw,34px);margin:6px 0 8px;font-weight:700}
+.sub{color:var(--dim);margin:0 0 28px;font-size:15px}
+
+/* filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.pill{padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:500;color:var(--ink)}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+select{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-family:inherit;font-size:13.5px;color:var(--ink)}
+.count{margin-left:auto;color:var(--dim);font-size:13.5px;font-weight:500}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s ease-out,box-shadow .2s}
+.card:hover{box-shadow:0 20px 38px rgba(9,25,40,.14)}
+.art{position:relative;aspect-ratio:4/3;background:linear-gradient(180deg,#0f4763,#09283d)}
+.art svg,.art img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:12px;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.tag.code{left:12px;background:rgba(255,255,255,.94);color:var(--ink)}
+.tag.st{right:12px;color:#fff}
+.st.ว่าง{background:var(--ok)}.st.จอง{background:var(--warn)}.st.ขายแล้ว{background:var(--bad)}
+.body{padding:16px 18px 18px}
+.body h3{margin:0 0 2px;font-size:18px;font-weight:600}
+.meta{color:var(--dim);font-size:13px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:21px;font-weight:700;color:var(--sea)}
+.ask{padding:8px 16px;border-radius:999px;background:#06c755;color:#fff;font-weight:600;font-size:13.5px}
+.ask.off{background:#e4e9ec;color:#8c98a1;pointer-events:none}
+.sold .art{filter:grayscale(.85) brightness(.85)}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:40px 0}
+
+/* steps & policy */
+.alt{background:var(--mint)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:#fff;border-radius:var(--r);padding:22px;border:1px solid #e3dac7}
+.step b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#e6c27a;margin-bottom:12px;font-size:14px}
+.step h3{margin:0 0 4px;font-size:16.5px;font-weight:600}
+.step p{margin:0;color:var(--dim);font-size:14px}
+
+.policy{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.pol h3{margin:0 0 8px;font-size:16.5px;font-weight:600}
+.pol p{margin:0;color:var(--dim);font-size:14px}
+
+.contact{background:linear-gradient(160deg,#071422,#143552);color:#fff;text-align:center;border-radius:26px;padding:50px 24px}
+.contact p{color:#c9d6df;max-width:540px;margin:0 auto 24px}
+.chan{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.chbtn{padding:11px 22px;border-radius:999px;color:#fff;font-weight:600;font-size:14.5px;transition:transform .15s}
+.chbtn:hover{transform:translateY(-2px)}
+.info{color:#c9d6df;font-size:14px;display:grid;gap:4px}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;display:none}
+
+/* reveal & modal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:rgba(6,14,20,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal.open{display:flex}
+.mbox{position:relative;background:var(--card);border-radius:24px;max-width:860px;width:100%;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;animation:mpop .25s ease}
+@keyframes mpop{from{opacity:0;transform:scale(.94)}}
+.mart{background:linear-gradient(180deg,#0f4763,#09283d)}
+.mart svg,.mart img{width:100%;height:100%;object-fit:cover;display:block;min-height:340px}
+.mbody{padding:30px 28px}
+.mbody h3{font-size:25px;margin:10px 0 14px;font-weight:700}
+.mcode{color:var(--dim);font-weight:600;margin-left:8px}
+.mbody dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 18px;font-size:14.5px}
+.mbody dt{color:var(--dim)}.mbody dd{margin:0;font-weight:500}
+.mprice{font-size:30px;font-weight:700;color:var(--sea);margin-bottom:16px}
+.macts{display:flex;gap:10px;flex-wrap:wrap}
+.macts .btn{padding:10px 18px;font-size:14px}
+.btn.wa{background:#25d366;color:#fff}
+.btn.off{background:#e4e9ec;color:#8c98a1;pointer-events:none}
+.mx,.mn{position:absolute;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;cursor:pointer;line-height:1}
+.mx{top:12px;right:12px}.mn{top:170px}.mn.l{left:12px}.mn.r{left:calc(55% - 54px)}
+
+@media(max-width:700px){
+  .mbox{grid-template-columns:1fr;max-height:92vh;overflow:auto}
+  .mart svg,.mart img{min-height:220px;max-height:260px}
+  .mn{top:110px}.mn.r{left:auto;right:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+footer{padding:30px 0 40px;color:var(--dim);font-size:13.5px;text-align:center}
+@media(max-width:880px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:44px}
+  .hero-art{max-width:420px;margin:auto}
+  .steps,.policy{grid-template-columns:1fr 1fr}
+  nav ul{display:none}
+  .float{display:inline-flex}
+}
+@media(max-width:540px){
+  .steps,.policy{grid-template-columns:1fr}
+  section{padding:52px 0}
+}
+</style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body>
 
-<!-- =====================================================================
-     ⚙️ 1. ตั้งค่าร้านค้า ลิงก์ LINE และรายการปลากัดตรงนี้ (แก้แค่ส่วนนี้พอครับ!)
-     ===================================================================== -->
-<script>
-    const SHOP_CONFIG = {
-        shopName: "SIAM ROYAL BETTA",
-        tagline: {
-            th: "ฟาร์มปลากัดสวยงามคัดเกรด • ถ่ายจากตัวจริง 100%",
-            en: "Curated Show-Grade Betta Farm • 100% Real Fish Photos"
-        },
-        
-        // 👉 ใส่ลิงก์ LINE OA หรือ LINE ส่วนตัวของคุณตรงนี้
-        lineUrl: "https://line.me/ti/p/nQpKqBILm3", 
-        
-        // 👉 ใส่ LINE ID เพื่อโชว์ให้ลูกค้าเห็นและกดคัดลอกได้
-        lineIdDisplay: "dewcooling",
-
-        // 👉 ข้อมูลติดต่อเพิ่มเติมในหน้า "ติดต่อและการเคลม"
-        facebookName: "Siam Royal Betta Farm",
-        openHours: {
-            th: "เปิดตอบแชททุกวัน เวลา 09.00 - 22.00 น.",
-            en: "Daily 09:00 - 22:00 (GMT+7)"
-        },
-        farmLocation: {
-            th: "อ.ปากเกร็ด จ.นนทบุรี (จัดส่งทั่วประเทศไทย)",
-            en: "Pak Kret, Nonthaburi, Thailand (Domestic & Export)"
-        },
-        shippingFeeText: {
-            th: "ค่าจัดส่งเหมาจ่าย 60 บาททั่วประเทศ (แพ็กอัดออกซิเจนอย่างดี)",
-            en: "Flat-rate 60 THB Domestic Shipping (Export via Transhipper)"
-        },
-
-        // 👉 รายการปลากัดทั้งหมด (4 ตัวแรกจะแสดงเป็น "ตัวอย่างปลากัด" ในหน้าหลักด้วยครับ)
-        fishList: [
-            {
-                id: "BT-01",
-                name: "Halfmoon Mustard Gas",
-                thaiName: "ฮาฟมูน มัสตาร์ดแก๊ส",
-                category: "Halfmoon",
-                price: 890,
-                status: "เกรดประกวด", // "พร้อมส่ง" | "เกรดประกวด" | "จองแล้ว"
-                age: "4.5 เดือน",
-                ageEn: "4.5 mos",
-                size: "2.2 นิ้ว",
-                sizeEn: "2.2 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1520990269312-a3406d38b7f4?auto=format&fit=crop&w=900&q=85",
-                desc: "ลำตัวสีน้ำเงินเข้มตัดครีบเหลืองทองมัสตาร์ดคมชัด หางกางเต็ม 180 องศา ก้านครีบแข็งแรง คึกคักพองสู้มือดีมาก",
-                descEn: "Deep royal blue body contrasted with sharp mustard-gold finnage. Full 180-degree spread, strong fin rays, and very active flaring."
-            },
-            {
-                id: "BT-02",
-                name: "HMPK Nemo Galaxy Koi",
-                thaiName: "ปลากัดหม้อ นีโม่กาแล็กซี่",
-                category: "Koi / Galaxy",
-                price: 650,
-                status: "พร้อมส่ง",
-                age: "4 เดือน",
-                ageEn: "4 mos",
-                size: "1.8 นิ้ว",
-                sizeEn: "1.8 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=900&q=85",
-                desc: "ลวดลายหินอ่อนสลับเกล็ดมุกกาแล็กซี่แวววาวทั่วลำตัว ฟอร์มสั้นกระชับ เครื่องใหญ่ เหมาะทั้งเลี้ยงโชว์และทำพ่อพันธุ์",
-                descEn: "Vibrant marble pattern layered with shimmering galaxy scales across the body. Compact form and strong fins, great for display or breeding."
-            },
-            {
-                id: "BT-03",
-                name: "Super Red Crowntail",
-                thaiName: "คราวน์เทล ซูเปอร์เรด",
-                category: "Crowntail",
-                price: 950,
-                status: "เกรดประกวด",
-                age: "5 เดือน",
-                ageEn: "5 mos",
-                size: "2.1 นิ้ว",
-                sizeEn: "2.1 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=85",
-                desc: "สีแดงสดเข้มทั้งตัวตั้งแต่หัวจรดปลายหนาม หนามเรียงเส้นสวยสมมาตร แตกปลายสวยสง่างามเวลาพองสู้กระจก",
-                descEn: "Solid deep crimson red from head to ray tips. Symmetrical webbing reduction with clean, well-balanced fin extensions when flaring."
-            },
-            {
-                id: "BT-04",
-                name: "Royal Blue HMPK Plakat",
-                thaiName: "ปลากัดหม้อ รอยัลบลู",
-                category: "Plakat / HMPK",
-                price: 590,
-                status: "พร้อมส่ง",
-                age: "4 เดือน",
-                ageEn: "4 mos",
-                size: "1.9 นิ้ว",
-                sizeEn: "1.9 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=900&q=85",
-                desc: "เกล็ดสีน้ำเงินครามเงางามไร้ตำหนิ ฟอร์มสมส่วน กระโดงตั้งตรง ชายน้ำยาวสวย เลี้ยงง่าย แข็งแรงปราดเปรียว",
-                descEn: "Clean, iridescent royal blue scaling with balanced proportions, upright dorsal fin, and hardy, energetic temperament."
-            },
-            {
-                id: "BT-05",
-                name: "Copper Gold Halfmoon",
-                thaiName: "ฮาฟมูน คอปเปอร์โกลด์",
-                category: "Halfmoon",
-                price: 1190,
-                status: "จองแล้ว",
-                age: "4.5 เดือน",
-                ageEn: "4.5 mos",
-                size: "2.2 นิ้ว",
-                sizeEn: "2.2 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1516683037151-9a17603a8dc7?auto=format&fit=crop&w=900&q=85",
-                desc: "ประกายทองแดงเมทัลลิกสะท้อนไฟตู้ปลาโดดเด่นมาก เครื่องใหญ่กางเต็มวง ขอบหางขาวบางสวยงาม",
-                descEn: "Brilliant metallic copper-gold sheen under aquarium lighting, featuring full caudal spread and delicate white fin trim."
-            },
-            {
-                id: "BT-06",
-                name: "Hellboy Red HMPK",
-                thaiName: "ปลากัดหม้อ เฮลล์บอย",
-                category: "Plakat / HMPK",
-                price: 750,
-                status: "พร้อมส่ง",
-                age: "4 เดือน",
-                ageEn: "4 mos",
-                size: "1.85 นิ้ว",
-                sizeEn: "1.85 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1524704796725-9fc3044a58b2?auto=format&fit=crop&w=900&q=85",
-                desc: "สายเลือดเฮลล์บอยแท้ สีแดงเพลิงตัดหน้ากากเข้ม ดุดัน คึกคักตลอดเวลา ฟอร์มสวยพร้อมขึ้นตู้โชว์",
-                descEn: "Authentic Hellboy bloodline with fiery red coloration, bold dark mask, and aggressive flaring posture ready for show tanks."
-            },
-            {
-                id: "BT-07",
-                name: "Avatar Copper Galaxy",
-                thaiName: "อวตาร คอปเปอร์ กาแล็กซี่",
-                category: "Koi / Galaxy",
-                price: 1090,
-                status: "เกรดประกวด",
-                age: "4.5 เดือน",
-                ageEn: "4.5 mos",
-                size: "1.9 นิ้ว",
-                sizeEn: "1.9 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1571752726703-5e7d1f6a986d?auto=format&fit=crop&w=900&q=85",
-                desc: "พื้นลำตัวสีดำสนิทตัดเกล็ดมุกฟ้าอมเขียวและทองแดงระยิบระยับ สวยสะกดตาเมื่อเปิดไฟตู้ปลา",
-                descEn: "Jet-black base body accented with shimmering turquoise and copper galaxy scales that pop brilliantly under tank lights."
-            },
-            {
-                id: "BT-08",
-                name: "Black Orchid Crowntail",
-                thaiName: "คราวน์เทล แบล็กออร์คิด",
-                category: "Crowntail",
-                price: 690,
-                status: "พร้อมส่ง",
-                age: "4 เดือน",
-                ageEn: "4 mos",
-                size: "2.0 นิ้ว",
-                sizeEn: "2.0 in",
-                gender: "ผู้ (Male)",
-                genderEn: "Male",
-                image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
-                desc: "โทนสีดำเหลือบน้ำเงินกล้วยไม้สุดคลาสสิก หนามยาวเรียงเป็นระเบียบ คึกคักพองเก่ง เลี้ยงง่าย",
-                descEn: "Classic obsidian black with metallic blue-orchid highlights, neat fin rays, lively flaring, and easy care."
-            }
-        ]
-    };
-</script>
-<!-- ===================================================================== -->
-
-<!-- ==================== 2. TOP NAVIGATION BAR (สลับ 3 หน้าหลัก + สลับภาษา) ==================== -->
-<header class="sticky top-0 z-40 bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white border-b-2 border-amber-400/70 shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
-            <!-- Brand Logo -->
-            <button onclick="switchPage('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group cursor-pointer min-w-0">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
-                    <i class="fa-solid fa-fish-fins text-base sm:text-lg"></i>
-                </div>
-                <div class="truncate">
-                    <span id="nav-shop-name" class="font-bold text-sm sm:text-xl tracking-tight text-white block leading-none truncate">
-                        SIAM ROYAL BETTA
-                    </span>
-                    <span id="nav-tagline" class="text-[10px] sm:text-xs text-amber-300 block mt-1 truncate">
-                        ฟาร์มปลากัดสวยงามคัดเกรด
-                    </span>
-                </div>
-            </button>
-
-            <!-- Desktop Navigation Tabs (3 หน้าหลัก) -->
-            <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-blue-700/60">
-                <button onclick="switchPage('home')" id="tab-home" class="nav-tab px-5 py-2 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 shadow-sm">
-                    <i class="fa-solid fa-house mr-1.5"></i><span data-i18n="navHome">หน้าหลัก</span>
-                </button>
-                <button onclick="switchPage('strains')" id="tab-strains" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-blue-100 hover:text-white hover:bg-blue-800/60 cursor-pointer">
-                    <i class="fa-solid fa-fish mr-1.5"></i><span data-i18n="navStrains">สายพันธุ์ปลากัด</span>
-                </button>
-                <button onclick="switchPage('contact')" id="tab-contact" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-blue-100 hover:text-white hover:bg-blue-800/60 cursor-pointer">
-                    <i class="fa-solid fa-shield-heart mr-1.5"></i><span data-i18n="navContact">ติดต่อและการเคลม</span>
-                </button>
-            </nav>
-
-            <!-- Language Switcher + Quick LINE Button -->
-            <div class="flex items-center gap-2 shrink-0">
-                <!-- ปุ่มสลับภาษา TH / EN -->
-                <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-blue-700/60 text-xs font-bold">
-                    <button onclick="setLanguage('th')" id="lang-btn-th" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 transition-all cursor-pointer">
-                        TH
-                    </button>
-                    <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1.5 rounded-lg text-blue-200 hover:text-white transition-all cursor-pointer">
-                        EN
-                    </button>
-                </div>
-
-                <!-- Quick LINE Button -->
-                <a id="nav-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="shine-btn flex items-center gap-2 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all active:scale-95">
-                    <i class="fa-brands fa-line text-base sm:text-xl"></i>
-                    <span class="hidden sm:inline" data-i18n="navLine">แอดไลน์ร้าน</span>
-                    <span class="sm:hidden">LINE</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Mobile Navigation Tabs -->
-        <nav class="grid grid-cols-3 gap-1.5 pb-3 md:hidden">
-            <button onclick="switchPage('home')" id="mob-tab-home" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-bold text-center transition-all bg-amber-400 text-slate-950">
-                <span data-i18n="navHome">หน้าหลัก</span>
-            </button>
-            <button onclick="switchPage('strains')" id="mob-tab-strains" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-blue-900/70 text-blue-100">
-                <span data-i18n="navStrains">สายพันธุ์ปลากัด</span>
-            </button>
-            <button onclick="switchPage('contact')" id="mob-tab-contact" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-blue-900/70 text-blue-100">
-                <span data-i18n="navContact">ติดต่อและการเคลม</span>
-            </button>
-        </nav>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i><span id="shopName">Betta Studio</span></a>
+    <ul>
+      <li><a href="#fish" data-i18n="navFish">ปลาทั้งหมด</a></li>
+      <li><a href="#order" data-i18n="navOrder">วิธีสั่งซื้อ</a></li>
+      <li><a href="#policy" data-i18n="navPolicy">นโยบายร้าน</a></li>
+      <li><a href="#contact" data-i18n="navContact">ติดต่อ</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn on" id="btnTH" onclick="setLang('th')">TH</button>
+        <button type="button" class="lang-btn" id="btnEN" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="btn line" id="navLine" href="#" target="_blank" rel="noopener" data-i18n="lineCta">ทัก LINE</a>
     </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="chip" data-i18n="heroChip">CURATED ORNAMENTAL BETTA • DOMESTIC &amp; EXPORT</span>
+      <h1 id="heroH1">คัดสรรปลากัดคุณภาพ<br><em>ตรวจสอบก่อนตัดสินใจ</em></h1>
+      <div class="en-lead" id="heroSubLead">Individually Selected Betta Fish • Real Photos &amp; Videos</div>
+      <p id="heroDesc">
+        คัดเลือกปลาทีละตัวพร้อมรูปและคลิปชัดเจน สอบถามรายละเอียดและเช็กการจัดส่งได้โดยตรง
+        <span class="sub-en" id="heroDescSub">Each fish is individually selected with clear photos and videos. Domestic and international shipping inquiries welcome.</span>
+      </p>
+      <div class="cta">
+        <a class="btn line" href="#fish" data-i18n="browseCta">เลือกดูปลา · Browse Fish</a>
+        <a class="btn ghost" href="#contact" data-i18n="contactCta">ติดต่อ · Contact</a>
+      </div>
+      <ul class="trust">
+        <li><span id="tr1">ตรวจสอบรูปและคลิปก่อนสั่งซื้อ</span> <span>Photo &amp; video before purchase</span></li>
+        <li><span id="tr2">คัดเกรดและดูแลทีละตัว</span> <span>Individually selected &amp; conditioned</span></li>
+        <li><span id="tr3">ติดต่อผ่าน LINE / WhatsApp โดยตรง</span> <span>Direct inquiry via LINE &amp; WhatsApp</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 C240 70 480 0 720 30 C960 60 1200 10 1440 35 L1440 60 L0 60Z" fill="#f7f5f0"/></svg>
 </header>
 
-<!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+<main>
+  <section id="fish">
+    <div class="wrap">
+      <div class="eyebrow">COLLECTION</div>
+      <h2 data-i18n="fishTitle">รายการปลากัดทั้งหมด</h2>
+      <p class="sub" data-i18n="fishSub">ปลาแต่ละตัวมีรหัสเฉพาะตัวเดียว เมื่อมีการจองหรือจำหน่ายแล้วสถานะจะอัปเดตทันที</p>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
 
-    <!-- =================================================================
-         PAGE 1: หน้าหลัก (แบนเนอร์ + ตัวอย่างปลา + วิธีจัดส่ง)
-         ================================================================= -->
-    <section id="page-home" class="page-section space-y-12 sm:space-y-16">
-        
-        <!-- 1.1 แบนเนอร์ต้อนรับ -->
-        <div class="bg-gradient-to-br from-slate-950 via-blue-950 to-sky-950 text-white rounded-3xl border border-blue-700/60 overflow-hidden shadow-xl">
-            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
-                <div class="lg:col-span-6 p-6 sm:p-10 space-y-5">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 text-xs font-bold">
-                        <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
-                        <span data-i18n="heroBadge">พร้อมส่งทั่วประเทศ • รับประกันระหว่างขนส่ง 100%</span>
-                    </span>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
-                        <span data-i18n="heroTitle1">ปลากัดสวยงามคัดเกรด</span> <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400" data-i18n="heroTitle2">ภาพถ่ายจากตัวจริงทุกตัว</span>
-                    </h1>
-                    <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed" data-i18n="heroDesc">
-                        เลือกชมรูปภาพขนาดใหญ่ชัดเจน มีรหัสกำกับทุกตัว ถูกใจตัวไหนกดปุ่มสั่งซื้อผ่าน LINE ได้ทันที ไม่ต้องสมัครสมาชิก
-                    </p>
-                    <div class="flex flex-wrap gap-3 pt-1">
-                        <button onclick="switchPage('strains')" class="shine-btn px-6 py-3 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg transition-all flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-images"></i>
-                            <span data-i18n="heroBtnStrains">ดูสายพันธุ์ปลากัดทั้งหมด</span>
-                        </button>
-                        <a href="#home-shipping" class="px-5 py-3 rounded-xl bg-blue-900/70 hover:bg-blue-800 text-white border border-blue-500/40 font-semibold text-sm transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-truck-fast text-amber-300"></i>
-                            <span data-i18n="heroBtnShipping">ดูวิธีจัดส่ง</span>
-                        </a>
-                    </div>
-                </div>
+  <section class="alt" id="order">
+    <div class="wrap">
+      <div class="eyebrow">ORDERING PROCESS</div>
+      <h2 data-i18n="orderTitle">ขั้นตอนการสั่งซื้อ</h2>
+      <p class="sub" data-i18n="orderSub">ขั้นตอนการสั่งซื้อและยืนยันตัวปลากับทางร้าน</p>
+      <div class="steps" id="stepsGrid"></div>
+    </div>
+  </section>
 
-                <!-- รูปภาพไฮไลต์ขนาดใหญ่ -->
-                <div class="lg:col-span-6 relative h-64 sm:h-80 lg:h-96 bg-slate-950">
-                    <img 
-                        src="https://images.unsplash.com/photo-1520990269312-a3406d38b7f4?auto=format&fit=crop&w=1000&q=85" 
-                        alt="ปลากัดสวยงามเกรดคัด" 
-                        onerror="this.src='https://placehold.co/900x600/0f172a/fbbf24?text=SIAM+ROYAL+BETTA'"
-                        class="w-full h-full object-cover"
-                    >
-                    <div class="absolute bottom-4 right-4 bg-slate-950/90 text-amber-300 text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-400/40 shadow-md" data-i18n="heroPhotoTag">
-                        📸 ถ่ายจากปลาจริงในฟาร์ม 100%
-                    </div>
-                </div>
-            </div>
-        </div>
+  <section id="policy">
+    <div class="wrap">
+      <div class="eyebrow">STORE POLICY</div>
+      <h2 data-i18n="policyTitle">นโยบายการจอง การจัดส่ง และการเคลม</h2>
+      <p class="sub" data-i18n="policySub">กรุณาปรับรายละเอียดในวงเล็บ [...] ให้ตรงกับเงื่อนไขจริงของทางร้านก่อนเผยแพร่</p>
+      <div class="policy" id="policyGrid"></div>
+    </div>
+  </section>
 
-        <!-- 1.2 ส่วน "ตัวอย่างปลา" -->
-        <div class="space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-blue-200/80 pb-4">
-                <div>
-                    <span class="text-xs font-bold text-blue-800 bg-blue-100 border border-blue-300 px-2.5 py-0.5 rounded-md uppercase tracking-wider">FEATURED BETTA</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5" data-i18n="featuredTitle">ตัวอย่างปลากัดพร้อมส่ง</h2>
-                    <p class="text-sm text-slate-600 mt-1" data-i18n="featuredDesc">คลิกที่รูปภาพเพื่อขยายดูรายละเอียด หรือกดสั่งซื้อผ่าน LINE ได้เลยครับ</p>
-                </div>
-                <button onclick="switchPage('strains')" class="shine-btn self-start sm:self-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white text-sm font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                    <span><span data-i18n="viewAllPrefix">ดูปลาทั้งหมด</span> (<span id="total-fish-count">8</span> <span data-i18n="fishUnit">ตัว</span>)</span>
-                    <i class="fa-solid fa-arrow-right text-amber-300"></i>
-                </button>
-            </div>
-
-            <div id="home-sample-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
-
-            <div class="text-center pt-2">
-                <button onclick="switchPage('strains')" class="shine-btn w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 hover:from-blue-900 hover:to-indigo-900 text-white border border-amber-400/40 shadow-lg font-bold text-base transition-all cursor-pointer">
-                    <span data-i18n="exploreMoreBtn">ดูปลากัดทุกสายพันธุ์เพิ่มเติม</span> <i class="fa-solid fa-arrow-right ml-2 text-amber-300"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- 1.3 ส่วน "วิธีจัดส่ง" -->
-        <div id="home-shipping" class="bg-white rounded-3xl border border-blue-200/90 p-6 sm:p-10 shadow-md space-y-8">
-            <div class="text-center max-w-2xl mx-auto space-y-2">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
-                    SHIPPING & PACKING
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="shipTitle">วิธีจัดส่งและขั้นตอนการแพ็กปลา</h2>
-                <p class="text-sm sm:text-base text-slate-600" data-i18n="shipSubtitle">มั่นใจได้ว่าปลากัดถึงมือคุณอย่างปลอดภัย แข็งแรง และสดชื่นทุกตัว</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-blue-50 to-white border border-blue-200/80 space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-blue-900 text-amber-300 flex items-center justify-center font-bold text-lg shadow-xs">
-                        1
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base" data-i18n="step1Title">พักปลาและงดอาหาร</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1Desc">
-                        งดอาหารล่วงหน้า 1 วันก่อนส่ง เพื่อป้องกันน้ำเสียจากของเสียระหว่างเดินทาง ทำให้ปลาปลอดภัย 100%
-                    </p>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200/80 space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-xs">
-                        2
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base" data-i18n="step2Title">แพ็กอัดออกซิเจน 2 ชั้น</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2Desc">
-                        ใช้น้ำหมักใบหูกวางลดความเครียด ใส่ถุงแพ็กปลาหนา 2 ชั้น อัดออกซิเจนบริสุทธิ์เต็มถุง
-                    </p>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-amber-50 to-white border border-amber-200/80 space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-lg shadow-xs">
-                        3
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base" data-i18n="step3Title">กล่องกันกระแทกอย่างดี</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3Desc">
-                        หุ้มกันกระแทกและบรรจุลงกล่องพัสดุแข็งแรง ป้องกันความร้อนและการกระแทกระหว่างขนส่ง
-                    </p>
-                </div>
-
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-sky-200/80 space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-lg shadow-xs">
-                        4
-                    </div>
-                    <h3 class="font-bold text-slate-900 text-base" data-i18n="step4Title">ส่งด่วน 1-2 วันถึงหน้าบ้าน</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step4Desc">
-                        จัดส่งผ่านไปรษณีย์ EMS / ขนส่งเอกชน รอบส่งวันจันทร์ - พฤหัสบดี (ไม่ติดค้างวันอาทิตย์) แจ้งเลขพัสดุทาง LINE
-                    </p>
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3 text-center sm:text-left">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0 hidden sm:flex shadow-xs">
-                        <i class="fa-solid fa-box-open"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-sm sm:text-base" id="shipping-fee-display">ค่าจัดส่งเหมาจ่าย 60 บาททั่วประเทศ</h4>
-                        <p class="text-xs sm:text-sm text-slate-600" data-i18n="shipNote">สั่งกี่ตัวก็ค่าส่งราคาเดียว พร้อมรับประกันการเคลม 100% หากปลาเสียหายระหว่างจัดส่ง</p>
-                    </div>
-                </div>
-                <button onclick="switchPage('contact')" class="shrink-0 px-4 py-2.5 rounded-xl bg-blue-950 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
-                    <span data-i18n="readClaimBtn">อ่านเงื่อนไขการเคลม</span> <i class="fa-solid fa-chevron-right ml-1 text-amber-300"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- =================================================================
-         PAGE 2: สายพันธุ์ปลากัด
-         ================================================================= -->
-    <section id="page-strains" class="page-section hidden space-y-8">
-        <div class="bg-white rounded-3xl border border-blue-200/90 p-6 sm:p-8 shadow-md space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <span class="text-xs font-bold text-blue-800 bg-blue-100 border border-blue-300 px-2.5 py-0.5 rounded-md uppercase tracking-wider">ALL STRAINS CATALOG</span>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5" data-i18n="catalogTitle">สายพันธุ์ปลากัดทั้งหมด</h1>
-                    <p class="text-sm text-slate-600 mt-1" data-i18n="catalogDesc">เลือกกดกรองตามสายพันธุ์ที่ต้องการ กดที่รูปภาพเพื่อขยายดูรายละเอียดเต็มๆ</p>
-                </div>
-                <div class="text-xs text-slate-700 bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-300" data-i18n="catalogHint">
-                    💡 สถานะ <strong class="text-emerald-700">พร้อมส่ง</strong> / <strong class="text-amber-700">เกรดประกวด</strong> สามารถกดสั่งซื้อทาง LINE ได้ทันที
-                </div>
-            </div>
-
-            <div id="strain-filter-bar" class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100"></div>
-        </div>
-
-        <div id="all-strains-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
-    </section>
-
-    <!-- =================================================================
-         PAGE 3: ติดต่อและการเคลม
-         ================================================================= -->
-    <section id="page-contact" class="page-section hidden space-y-8">
-        
-        <div class="bg-white rounded-3xl border border-blue-200/90 p-6 sm:p-10 shadow-md">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-5">
-                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 border border-blue-300 text-blue-900 text-xs font-bold" data-i18n="contactBadge">
-                        CONTACT US • ติดต่อฟาร์มโดยตรง
-                    </span>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-slate-900" data-i18n="contactTitle">ช่องทางสั่งซื้อและสอบถาม</h1>
-                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="contactDesc">
-                        สามารถทักแชท LINE เพื่อแจ้งรหัสปลา ขอดูคลิปวิดีโอเพิ่มเติม หรือปรึกษาวิธีการเลี้ยงได้เลยครับ แอดมินฟาร์มตอบเองทุกแชท
-                    </p>
-
-                    <div class="space-y-3 pt-2 text-sm sm:text-base">
-                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
-                            <div class="w-10 h-10 rounded-xl bg-[#06C755] text-white flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-brands fa-line"></i>
-                            </div>
-                            <div class="flex-1">
-                                <span class="text-xs text-slate-500 block" data-i18n="lineIdLabel">LINE ID ร้าน</span>
-                                <strong id="contact-line-id" class="text-slate-900 font-bold text-base sm:text-lg">dewcooling</strong>
-                            </div>
-                            <button onclick="copyLineId()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-blue-950 text-slate-800 hover:text-white border border-slate-300 text-xs font-semibold transition-colors cursor-pointer">
-                                <i class="fa-regular fa-copy mr-1"></i><span data-i18n="copyIdBtn">คัดลอก ID</span>
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200 flex items-center gap-3">
-                                <i class="fa-solid fa-clock text-blue-800 text-lg"></i>
-                                <div>
-                                    <span class="text-xs text-slate-500 block" data-i18n="hoursLabel">เวลาทำการ</span>
-                                    <span id="contact-hours" class="text-sm font-semibold text-slate-900">09.00 - 22.00 น. ทุกวัน</span>
-                                </div>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center gap-3">
-                                <i class="fa-solid fa-location-dot text-amber-600 text-lg"></i>
-                                <div>
-                                    <span class="text-xs text-slate-500 block" data-i18n="locationLabel">ที่ตั้งฟาร์ม</span>
-                                    <span id="contact-location" class="text-sm font-semibold text-slate-900">อ.ปากเกร็ด จ.นนทบุรี</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 text-center space-y-5 border border-amber-400/30 shadow-lg">
-                    <div class="w-16 h-16 rounded-2xl bg-[#06C755] text-white flex items-center justify-center text-4xl mx-auto shadow-lg">
-                        <i class="fa-brands fa-line"></i>
-                    </div>
-                    <div class="space-y-1.5">
-                        <h2 class="text-xl font-bold" data-i18n="lineBoxTitle">แชทสั่งซื้อผ่าน LINE ทันที</h2>
-                        <p class="text-xs sm:text-sm text-blue-100/85" data-i18n="lineBoxDesc">กดปุ่มด้านล่างเพื่อเปิดแอป LINE และเริ่มพูดคุยกับทางฟาร์มได้เลย</p>
-                    </div>
-                    <a id="contact-big-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="shine-btn w-full py-4 px-6 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02]">
-                        <i class="fa-brands fa-line text-2xl"></i>
-                        <span data-i18n="lineBoxBtn">เปิดแชท LINE ร้าน</span>
-                    </a>
-                    <p class="text-xs text-amber-300">
-                        Facebook: <span id="contact-fb-name" class="text-white">Siam Royal Betta Farm</span>
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-3xl border-2 border-blue-950 p-6 sm:p-10 shadow-md space-y-6">
-            <div class="flex items-start gap-4 border-b border-slate-200 pb-5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm">
-                    <i class="fa-solid fa-shield-check"></i>
-                </div>
-                <div>
-                    <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">100% DOA GUARANTEE</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="doaTitle">เงื่อนไขการรับประกันและการเคลมปลากัด</h2>
-                    <p class="text-sm text-slate-600 mt-1" data-i18n="doaSubtitle">ทางฟาร์มรับประกันปลาแข็งแรงถึงมือลูกค้า 100% หากเกิดความเสียหายระหว่างจัดส่ง เคลมตัวใหม่ฟรีหรือคืนเงินเต็มจำนวน</p>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="space-y-4">
-                    <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
-                        <span data-i18n="doaRulesTitle">กติกาการแจ้งเคลม (สำคัญมาก)</span>
-                    </h3>
-                    <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-video text-emerald-600 mt-1 shrink-0"></i>
-                            <span data-i18n="doaRule1"><strong>ต้องถ่ายคลิปวิดีโอตอนแกะกล่องพัสดุต่อเนื่องโดยไม่ตัดต่อ</strong> เริ่มถ่ายตั้งแต่ก่อนกรีดเทปกาวกล่อง จนถึงตอนหยิบถุงปลาออกมาให้เห็นสภาพปลาในถุงชัดเจน</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-clock text-emerald-600 mt-1 shrink-0"></i>
-                            <span data-i18n="doaRule2"><strong>แจ้งเคลมภายใน 1 ชั่วโมง</strong> นับจากเวลาที่ระบบขนส่งแจ้งสถานะ "เซ็นรับพัสดุเรียบร้อยแล้ว"</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-bag-shopping text-emerald-600 mt-1 shrink-0"></i>
-                            <span data-i18n="doaRule3"><strong>ห้ามแกะถุงปลาออกก่อนถ่ายคลิป</strong> หากปลาเสียชีวิตในถุง ทางฟาร์มยินดีส่งปลาตัวใหม่ในเกรดและราคาใกล้เคียงกันให้ฟรี (ไม่มีค่าส่งเพิ่ม) หรือโอนเงินคืนเต็มจำนวน</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="space-y-4 bg-blue-50/50 p-5 rounded-2xl border border-blue-200/70">
-                    <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-bold">!</span>
-                        <span data-i18n="doaExTitle">กรณีที่อยู่นอกเหนือการรับประกัน</span>
-                    </h3>
-                    <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                        <li data-i18n="doaEx1">• ไม่มีคลิปวิดีโอตอนเปิดกล่องพัสดุยืนยัน (ส่งมาเฉพาะภาพนิ่งหลังจากแกะกล่องไปแล้ว)</li>
-                        <li data-i18n="doaEx2">• แจ้งเรื่องหลังจากเซ็นรับพัสดุเกิน 1 ชั่วโมง หรือนำปลาลงตู้/โหลเลี้ยงของลูกค้าไปแล้ว</li>
-                        <li data-i18n="doaEx3">• กรณีเลื่อนรับพัสดุกับทางขนส่ง ทำให้พัสดุตกค้างเกินกำหนดจัดส่งปกติ</li>
-                    </ul>
-                    <div class="pt-2 border-t border-blue-200/70 text-xs text-slate-600" data-i18n="doaTip">
-                        💡 <strong>คำแนะนำเมื่อได้รับปลา:</strong> นำถุงปลาลอยในน้ำพักไว้ประมาณ 15-20 นาที เพื่อปรับอุณหภูมิให้เท่ากันก่อนปล่อยปลาลงโหลเลี้ยงครับ
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+  <section style="padding-top:0" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2 style="margin-top:0" data-i18n="contactTitle">ติดต่อสอบถามและสั่งซื้อ</h2>
+        <p data-i18n="contactSub">สอบถามราคา ขอดูคลิปเพิ่มเติม หรือแจ้งประเทศและพื้นที่ปลายทางเพื่อตรวจสอบการจัดส่ง</p>
+        <div class="chan" id="chan"></div>
+        <div class="info" id="info"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- ==================== FOOTER ==================== -->
-<footer class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 text-blue-200/80 border-t border-amber-400/30 py-8 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-        <div>
-            <strong id="footer-shop-name" class="text-white">SIAM ROYAL BETTA</strong> — <span data-i18n="footerTag">ฟาร์มปลากัดสวยงามคัดเกรด</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <button onclick="switchPage('home')" class="hover:text-amber-300 cursor-pointer" data-i18n="navHome">หน้าหลัก</button>
-            <button onclick="switchPage('strains')" class="hover:text-amber-300 cursor-pointer" data-i18n="navStrains">สายพันธุ์ปลากัด</button>
-            <button onclick="switchPage('contact')" class="hover:text-amber-300 cursor-pointer" data-i18n="navContact">ติดต่อและการเคลม</button>
-        </div>
-    </div>
+<a class="btn line float" id="floatLine" href="#" target="_blank" rel="noopener" data-i18n="lineCta">ทัก LINE</a>
+<footer>
+  <div class="wrap">© <span id="yr"></span> <span id="shopName2">Betta Studio</span> • <span id="footerNote">ข้อมูลปลาและราคาในหน้านี้เป็นตัวอย่าง กรุณาแก้ไขก่อนใช้งานจริง</span></div>
 </footer>
 
-<!-- ==================== MODAL: ดูรูปใหญ่ & สั่งซื้อผ่าน LINE ==================== -->
-<div id="fish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-blue-200 max-h-[92vh] flex flex-col">
-        <div class="px-5 py-3.5 bg-gradient-to-r from-slate-950 to-blue-950 text-white flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-2.5">
-                <span id="modal-id-badge" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">#BT-01</span>
-                <h3 id="modal-title" class="font-bold text-sm sm:text-base truncate">Halfmoon Mustard Gas</h3>
-            </div>
-            <button onclick="closeFishModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="overflow-y-auto p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
-            <div class="md:col-span-7 space-y-2.5">
-                <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner">
-                    <img id="modal-img" src="" alt="Betta Fish Detail" class="w-full h-full object-cover">
-                    <span id="modal-status-badge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm"></span>
-                </div>
-                <p class="text-xs text-slate-500 text-center" data-i18n="modalPhotoNote">📸 ภาพถ่ายจากปลาตัวจริง รหัสตรงปก 100%</p>
-            </div>
-
-            <div class="md:col-span-5 flex flex-col justify-between space-y-4">
-                <div class="space-y-3.5">
-                    <div>
-                        <span id="modal-category" class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-md border border-blue-200">Halfmoon</span>
-                        <h4 id="modal-thai-name" class="text-lg font-bold text-slate-900 mt-1.5">ฮาฟมูน มัสตาร์ดแก๊ส</h4>
-                        <div id="modal-price" class="text-2xl sm:text-3xl font-bold text-blue-950 mt-1">฿890</div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2 bg-blue-50/60 p-2.5 rounded-xl border border-blue-100 text-center text-xs">
-                        <div>
-                            <span class="text-slate-400 block" data-i18n="specGender">เพศ</span>
-                            <strong id="modal-gender" class="text-slate-800">ผู้</strong>
-                        </div>
-                        <div class="border-x border-blue-200/70">
-                            <span class="text-slate-400 block" data-i18n="specAge">อายุ</span>
-                            <strong id="modal-age" class="text-slate-800">4.5 เดือน</strong>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block" data-i18n="specSize">ขนาด</span>
-                            <strong id="modal-size" class="text-slate-800">2.2 นิ้ว</strong>
-                        </div>
-                    </div>
-
-                    <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-
-                    <div id="modal-order-box" class="space-y-1.5 pt-1">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-slate-500 font-medium" data-i18n="orderMsgLabel">ข้อความสั่งซื้อ (คัดลอกให้อัตโนมัติ):</span>
-                            <button onclick="copyOrderText()" class="text-blue-700 hover:underline font-semibold cursor-pointer" data-i18n="copyBtn">คัดลอก</button>
-                        </div>
-                        <textarea id="modal-message-textarea" rows="3" readonly class="w-full text-xs bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-slate-800 focus:outline-none resize-none"></textarea>
-                    </div>
-                </div>
-
-                <div id="modal-cta-container" class="pt-2"></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Toast Notification -->
-<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-950 text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2 border border-amber-400/50">
-    <i class="fa-solid fa-circle-check text-amber-300"></i>
-    <span id="toast-text">คัดลอกข้อความสั่งซื้อแล้ว! กดวางในแชท LINE ได้เลย</span>
-</div>
-
-<!-- ==================== JAVASCRIPT LOGIC ==================== -->
 <script>
-    const I18N = {
-        th: {
-            navHome: "หน้าหลัก",
-            navStrains: "สายพันธุ์ปลากัด",
-            navContact: "ติดต่อและการเคลม",
-            navLine: "แอดไลน์ร้าน",
-            heroBadge: "พร้อมส่งทั่วประเทศ • รับประกันระหว่างขนส่ง 100%",
-            heroTitle1: "ปลากัดสวยงามคัดเกรด",
-            heroTitle2: "ภาพถ่ายจากตัวจริงทุกตัว",
-            heroDesc: "เลือกชมรูปภาพขนาดใหญ่ชัดเจน มีรหัสกำกับทุกตัว ถูกใจตัวไหนกดปุ่มสั่งซื้อผ่าน LINE ได้ทันที ไม่ต้องสมัครสมาชิก",
-            heroBtnStrains: "ดูสายพันธุ์ปลากัดทั้งหมด",
-            heroBtnShipping: "ดูวิธีจัดส่ง",
-            heroPhotoTag: "📸 ถ่ายจากปลาจริงในฟาร์ม 100%",
-            featuredTitle: "ตัวอย่างปลากัดพร้อมส่ง",
-            featuredDesc: "คลิกที่รูปภาพเพื่อขยายดูรายละเอียด หรือกดสั่งซื้อผ่าน LINE ได้เลยครับ",
-            viewAllPrefix: "ดูปลาทั้งหมด",
-            fishUnit: "ตัว",
-            exploreMoreBtn: "ดูปลากัดทุกสายพันธุ์เพิ่มเติม",
-            shipTitle: "วิธีจัดส่งและขั้นตอนการแพ็กปลา",
-            shipSubtitle: "มั่นใจได้ว่าปลากัดถึงมือคุณอย่างปลอดภัย แข็งแรง และสดชื่นทุกตัว",
-            step1Title: "พักปลาและงดอาหาร",
-            step1Desc: "งดอาหารล่วงหน้า 1 วันก่อนส่ง เพื่อป้องกันน้ำเสียจากของเสียระหว่างเดินทาง ทำให้ปลาปลอดภัย 100%",
-            step2Title: "แพ็กอัดออกซิเจน 2 ชั้น",
-            step2Desc: "ใช้น้ำหมักใบหูกวางลดความเครียด ใส่ถุงแพ็กปลาหนา 2 ชั้น อัดออกซิเจนบริสุทธิ์เต็มถุง",
-            step3Title: "กล่องกันกระแทกอย่างดี",
-            step3Desc: "หุ้มกันกระแทกและบรรจุลงกล่องพัสดุแข็งแรง ป้องกันความร้อนและการกระแทกระหว่างขนส่ง",
-            step4Title: "ส่งด่วน 1-2 วันถึงหน้าบ้าน",
-            step4Desc: "จัดส่งผ่านไปรษณีย์ EMS / ขนส่งเอกชน รอบส่งวันจันทร์ - พฤหัสบดี (ไม่ติดค้างวันอาทิตย์) แจ้งเลขพัสดุทาง LINE",
-            shipNote: "สั่งกี่ตัวก็ค่าส่งราคาเดียว พร้อมรับประกันการเคลม 100% หากปลาเสียหายระหว่างจัดส่ง",
-            readClaimBtn: "อ่านเงื่อนไขการเคลม",
-            catalogTitle: "สายพันธุ์ปลากัดทั้งหมด",
-            catalogDesc: "เลือกกดกรองตามสายพันธุ์ที่ต้องการ กดที่รูปภาพเพื่อขยายดูรายละเอียดเต็มๆ",
-            catalogHint: '💡 สถานะ <strong class="text-emerald-700">พร้อมส่ง</strong> / <strong class="text-amber-700">เกรดประกวด</strong> สามารถกดสั่งซื้อทาง LINE ได้ทันที',
-            contactBadge: "CONTACT US • ติดต่อฟาร์มโดยตรง",
-            contactTitle: "ช่องทางสั่งซื้อและสอบถาม",
-            contactDesc: "สามารถทักแชท LINE เพื่อแจ้งรหัสปลา ขอดูคลิปวิดีโอเพิ่มเติม หรือปรึกษาวิธีการเลี้ยงได้เลยครับ แอดมินฟาร์มตอบเองทุกแชท",
-            lineIdLabel: "LINE ID ร้าน",
-            copyIdBtn: "คัดลอก ID",
-            hoursLabel: "เวลาทำการ",
-            locationLabel: "ที่ตั้งฟาร์ม",
-            lineBoxTitle: "แชทสั่งซื้อผ่าน LINE ทันที",
-            lineBoxDesc: "กดปุ่มด้านล่างเพื่อเปิดแอป LINE และเริ่มพูดคุยกับทางฟาร์มได้เลย",
-            lineBoxBtn: "เปิดแชท LINE ร้าน",
-            doaTitle: "เงื่อนไขการรับประกันและการเคลมปลากัด",
-            doaSubtitle: "ทางฟาร์มรับประกันปลาแข็งแรงถึงมือลูกค้า 100% หากเกิดความเสียหายระหว่างจัดส่ง เคลมตัวใหม่ฟรีหรือคืนเงินเต็มจำนวน",
-            doaRulesTitle: "กติกาการแจ้งเคลม (สำคัญมาก)",
-            doaRule1: "<strong>ต้องถ่ายคลิปวิดีโอตอนแกะกล่องพัสดุต่อเนื่องโดยไม่ตัดต่อ</strong> เริ่มถ่ายตั้งแต่ก่อนกรีดเทปกาวกล่อง จนถึงตอนหยิบถุงปลาออกมาให้เห็นสภาพปลาในถุงชัดเจน",
-            doaRule2: '<strong>แจ้งเคลมภายใน 1 ชั่วโมง</strong> นับจากเวลาที่ระบบขนส่งแจ้งสถานะ "เซ็นรับพัสดุเรียบร้อยแล้ว"',
-            doaRule3: "<strong>ห้ามแกะถุงปลาออกก่อนถ่ายคลิป</strong> หากปลาเสียชีวิตในถุง ทางฟาร์มยินดีส่งปลาตัวใหม่ในเกรดและราคาใกล้เคียงกันให้ฟรี (ไม่มีค่าส่งเพิ่ม) หรือโอนเงินคืนเต็มจำนวน",
-            doaExTitle: "กรณีที่อยู่นอกเหนือการรับประกัน",
-            doaEx1: "• ไม่มีคลิปวิดีโอตอนเปิดกล่องพัสดุยืนยัน (ส่งมาเฉพาะภาพนิ่งหลังจากแกะกล่องไปแล้ว)",
-            doaEx2: "• แจ้งเรื่องหลังจากเซ็นรับพัสดุเกิน 1 ชั่วโมง หรือนำปลาลงตู้/โหลเลี้ยงของลูกค้าไปแล้ว",
-            doaEx3: "• กรณีเลื่อนรับพัสดุกับทางขนส่ง ทำให้พัสดุตกค้างเกินกำหนดจัดส่งปกติ",
-            doaTip: "💡 <strong>คำแนะนำเมื่อได้รับปลา:</strong> นำถุงปลาลอยในน้ำพักไว้ประมาณ 15-20 นาที เพื่อปรับอุณหภูมิให้เท่ากันก่อนปล่อยปลาลงโหลเลี้ยงครับ",
-            footerTag: "ฟาร์มปลากัดสวยงามคัดเกรด",
-            modalPhotoNote: "📸 ภาพถ่ายจากปลาตัวจริง รหัสตรงปก 100%",
-            specGender: "เพศ",
-            specAge: "อายุ",
-            specSize: "ขนาด",
-            orderMsgLabel: "ข้อความสั่งซื้อ (คัดลอกให้อัตโนมัติ):",
-            copyBtn: "คัดลอก",
-            zoomLabel: "ดูรูปใหญ่",
-            priceLabel: "ราคา",
-            reservedBtn: "ติดจองแล้ว",
-            orderLineBtn: "สั่งซื้อผ่าน LINE",
-            filterAll: "ทั้งหมด",
-            askSimilarBtn: "สอบถามตัวใกล้เคียงทาง LINE",
-            copyAndOpenLineBtn: "คัดลอกข้อความ & เปิดแชท LINE",
-            toastOrderCopied: "คัดลอกรหัสปลาแล้ว! กดวางในแชท LINE ได้เลย",
-            toastLineCopied: "คัดลอก LINE ID ({id}) แล้ว!",
-            statusMap: { "พร้อมส่ง": "พร้อมส่ง", "เกรดประกวด": "เกรดประกวด", "จองแล้ว": "จองแล้ว" }
-        },
-        en: {
-            navHome: "Home",
-            navStrains: "Betta Strains",
-            navContact: "Contact & DOA",
-            navLine: "Add LINE",
-            heroBadge: "Domestic & Export Ready • 100% Live Arrival Guarantee",
-            heroTitle1: "Curated Show-Grade Betta",
-            heroTitle2: "100% Real Fish Photos",
-            heroDesc: "Browse high-resolution photos with individual ID codes. Click to inquire or order directly via LINE—no account registration required.",
-            heroBtnStrains: "View All Betta Strains",
-            heroBtnShipping: "Shipping Process",
-            heroPhotoTag: "📸 100% Actual Farm Fish Photo",
-            featuredTitle: "Featured Betta Fish",
-            featuredDesc: "Click on any photo to enlarge details or place an order directly via LINE.",
-            viewAllPrefix: "View All",
-            fishUnit: "Fish",
-            exploreMoreBtn: "Explore All Betta Strains",
-            shipTitle: "Shipping & Oxygen Packing Process",
-            shipSubtitle: "Every fish is carefully conditioned and packed to arrive healthy, vibrant, and stress-free.",
-            step1Title: "Fasting & Conditioning",
-            step1Desc: "Fish are fasted 24 hours prior to shipping to keep bag water clean and ammonia-free during transit.",
-            step2Title: "Double-Bagged Pure Oxygen",
-            step2Desc: "Packed in Indian almond leaf extract to reduce stress, double-bagged, and filled with pure oxygen.",
-            step3Title: "Insulated Shockproof Box",
-            step3Desc: "Cushioned with protective padding inside sturdy boxes to insulate against heat and transit impacts.",
-            step4Title: "Express Delivery / Transhipper",
-            step4Desc: "1–2 day domestic express (Mon–Thu) or international export via trusted Transhippers with tracking updates.",
-            shipNote: "Combined shipping available with 100% DOA live arrival guarantee on every order.",
-            readClaimBtn: "Read DOA Policy",
-            catalogTitle: "All Betta Strains Catalog",
-            catalogDesc: "Filter by your favorite tail or color variety. Click any fish card to view full details.",
-            catalogHint: '💡 Fish marked <strong class="text-emerald-700">Ready</strong> / <strong class="text-amber-700">Show Grade</strong> are available for immediate order via LINE.',
-            contactBadge: "CONTACT US • DIRECT FARM INQUIRY",
-            contactTitle: "Order & Farm Contact",
-            contactDesc: "Message us on LINE with the fish ID to request flare videos, export transhipper quotes, or care advice.",
-            lineIdLabel: "Shop LINE ID",
-            copyIdBtn: "Copy ID",
-            hoursLabel: "Business Hours",
-            locationLabel: "Farm Location",
-            lineBoxTitle: "Chat & Order on LINE Now",
-            lineBoxDesc: "Click below to open LINE and message our farm team directly.",
-            lineBoxBtn: "Open Shop LINE Chat",
-            doaTitle: "Live Arrival & DOA Claim Policy",
-            doaSubtitle: "We guarantee 100% live arrival. In the rare event of transit loss, we provide a free replacement or full refund.",
-            doaRulesTitle: "Claim Requirements (Important)",
-            doaRule1: "<strong>Record a continuous, unedited unboxing video</strong> starting before cutting the box tape until the sealed fish bag is clearly shown on camera.",
-            doaRule2: '<strong>Report within 1 hour</strong> of the official courier delivery timestamp.',
-            doaRule3: "<strong>Do not open the fish bag before recording.</strong> If DOA occurs inside the sealed bag, we will replace with a comparable fish or refund 100%.",
-            doaExTitle: "Cases Not Covered Under Warranty",
-            doaEx1: "• No continuous unboxing video provided (photos taken after opening the bag are not accepted).",
-            doaEx2: "• Claims reported more than 1 hour after delivery or after releasing the fish into customer tanks.",
-            doaEx3: "• Delivery delays caused by recipient rescheduling or missed courier attempts.",
-            doaTip: "💡 <strong>Acclimation Tip:</strong> Float the sealed bag in your tank for 15–20 minutes to equalize water temperature before releasing.",
-            footerTag: "Curated Show-Grade Betta Farm",
-            modalPhotoNote: "📸 100% Actual Fish Photo • Exact ID Match",
-            specGender: "Gender",
-            specAge: "Age",
-            specSize: "Size",
-            orderMsgLabel: "Order Message (Auto-copied):",
-            copyBtn: "Copy",
-            zoomLabel: "Enlarge",
-            priceLabel: "Price",
-            reservedBtn: "Reserved",
-            orderLineBtn: "Order via LINE",
-            filterAll: "All",
-            askSimilarBtn: "Ask for Similar Fish on LINE",
-            copyAndOpenLineBtn: "Copy Message & Open LINE",
-            toastOrderCopied: "Fish details copied! Paste directly into LINE chat.",
-            toastLineCopied: "LINE ID ({id}) copied!",
-            statusMap: { "พร้อมส่ง": "Ready", "เกรดประกวด": "Show Grade", "จองแล้ว": "Reserved" }
-        }
-    };
+/* ===== แก้ข้อมูลร้านและรายการปลาตรงนี้ ===== */
+const SHOP = {
+  name: "Betta Studio",
+  line: "@yourshop",                              // LINE OA ID (ขึ้นต้นด้วย @)
+  phone: "0800000000",                            // เบอร์โทร (เว้นว่าง "" ถ้าไม่ใช้)
+  facebook: "https://facebook.com/yourpage",      // ลิงก์เพจ Facebook
+  instagram: "https://instagram.com/yourshop",    // ลิงก์ Instagram
+  whatsapp: "66800000000",                        // WhatsApp รหัสประเทศ+เบอร์ ไม่ใส่ + หรือ 0 นำหน้า
+  tiktok: "",                                     // ลิงก์ TikTok
+  hoursTh: "ตอบแชททุกวัน 09:00 - 20:00",
+  hoursEn: "Daily Support: 09:00 - 20:00 (ICT / GMT+7)",
+  addressTh: "",                                  // ที่อยู่หรือพื้นที่ (ถ้ามี)
+  addressEn: ""
+};
 
-    let currentLang = 'th';
-    let selectedCategory = 'ALL';
+const FISH = [
+  // status: "ว่าง" | "จอง" | "ขายแล้ว"   img: ใส่ path รูปจริงได้ เช่น "img/B-001.jpg"
+  { id:"B-001", name:"น้ำเงินหมึก", nameEn:"Deep Indigo", tail:"ฮาล์ฟมูน", tailEn:"Halfmoon", color:"น้ำเงิน", colorEn:"Blue", sex:"ผู้", sexEn:"Male", size:"2.5 นิ้ว", sizeEn:"2.5 in", price:450, status:"ว่าง", c1:"#1e40af", c2:"#60a5fa", img:"" },
+  { id:"B-002", name:"แดงสด", nameEn:"Crimson Red", tail:"คราวน์เทล", tailEn:"Crowntail", color:"แดง", colorEn:"Red", sex:"ผู้", sexEn:"Male", size:"2.4 นิ้ว", sizeEn:"2.4 in", price:380, status:"ว่าง", c1:"#b91c1c", c2:"#f87171", img:"" },
+  { id:"B-003", name:"ลายหินอ่อน", nameEn:"Red Marble", tail:"ดับเบิลเทล", tailEn:"Doubletail", color:"ลายหินอ่อน", colorEn:"Marble", sex:"ผู้", sexEn:"Male", size:"2.6 นิ้ว", sizeEn:"2.6 in", price:650, status:"จอง", c1:"#f1f5f9", c2:"#ef4444", img:"" },
+  { id:"B-004", name:"ม่วงนิล", nameEn:"Royal Violet", tail:"ฮาล์ฟมูน", tailEn:"Halfmoon", color:"ม่วง", colorEn:"Purple", sex:"ผู้", sexEn:"Male", size:"2.5 นิ้ว", sizeEn:"2.5 in", price:520, status:"ว่าง", c1:"#6d28d9", c2:"#c084fc", img:"" },
+  { id:"B-005", name:"ทองเหลือง", nameEn:"Golden Mustard", tail:"พลาคัด", tailEn:"Plakat", color:"เหลือง", colorEn:"Yellow", sex:"เมีย", sexEn:"Female", size:"2.2 นิ้ว", sizeEn:"2.2 in", price:250, status:"ว่าง", c1:"#ca8a04", c2:"#fde047", img:"" },
+  { id:"B-006", name:"ฟ้าเมทัลลิก", nameEn:"Metallic Sky", tail:"พลาคัด", tailEn:"Plakat", color:"ฟ้า", colorEn:"Sky Blue", sex:"ผู้", sexEn:"Male", size:"2.3 นิ้ว", sizeEn:"2.3 in", price:300, status:"ว่าง", c1:"#0e7490", c2:"#67e8f9", img:"" },
+  { id:"B-007", name:"ส้มไฟ", nameEn:"Flame Orange", tail:"คราวน์เทล", tailEn:"Crowntail", color:"ส้ม", colorEn:"Orange", sex:"ผู้", sexEn:"Male", size:"2.4 นิ้ว", sizeEn:"2.4 in", price:420, status:"ขายแล้ว", c1:"#c2410c", c2:"#fdba74", img:"" },
+  { id:"B-008", name:"ขาวหิมะ", nameEn:"Snow White", tail:"ดับเบิลเทล", tailEn:"Doubletail", color:"ขาว", colorEn:"White", sex:"ผู้", sexEn:"Male", size:"2.5 นิ้ว", sizeEn:"2.5 in", price:700, status:"ว่าง", c1:"#e2e8f0", c2:"#bae6fd", img:"" }
+];
+/* ========================================== */
 
-    function setLanguage(lang) {
-        currentLang = lang;
-        const t = I18N[lang];
-        document.documentElement.lang = lang;
+const I18N = {
+  th: {
+    navFish: "ปลาทั้งหมด",
+    navOrder: "วิธีสั่งซื้อ",
+    navPolicy: "นโยบายร้าน",
+    navContact: "ติดต่อ",
+    lineCta: "ทัก LINE",
+    heroChip: "CURATED ORNAMENTAL BETTA • DOMESTIC & EXPORT",
+    heroH1: "คัดสรรปลากัดคุณภาพ<br><em>ตรวจสอบก่อนตัดสินใจ</em>",
+    heroSubLead: "Individually Selected Betta Fish • Real Photos & Videos",
+    heroDesc: "คัดเลือกปลาทีละตัวพร้อมรูปและคลิปชัดเจน สอบถามรายละเอียดและเช็กการจัดส่งได้โดยตรง",
+    heroDescSub: "Each fish is individually selected with clear photos and videos. Domestic and international shipping inquiries welcome.",
+    browseCta: "เลือกดูปลา",
+    contactCta: "ติดต่อสอบถาม",
+    tr1: "ตรวจสอบรูปและคลิปก่อนสั่งซื้อ",
+    tr2: "คัดเกรดและดูแลทีละตัว",
+    tr3: "ติดต่อผ่าน LINE / WhatsApp โดยตรง",
+    hint: "แตะเพื่อให้อาหารปลา",
+    fishTitle: "รายการปลากัดทั้งหมด",
+    fishSub: "ปลาแต่ละตัวมีรหัสเฉพาะตัวเดียว เมื่อมีการจองหรือจำหน่ายแล้วสถานะจะอัปเดตทันที",
+    allLabel: "ทั้งหมด",
+    allColor: "ทุกสี",
+    allStatus: "ทุกสถานะ",
+    unitCount: "ตัว",
+    empty: "ไม่พบรายการปลาตามตัวกรองที่เลือก ลองเปลี่ยนตัวกรองหรือทัก LINE สอบถามเพิ่มเติม",
+    askBtn: "สอบถาม",
+    queueBtn: "ถามคิว",
+    soldBtn: "ขายแล้ว",
+    orderTitle: "ขั้นตอนการสั่งซื้อ",
+    orderSub: "ขั้นตอนการสั่งซื้อและยืนยันตัวปลากับทางร้าน",
+    steps: [
+      { n:"1", t:"เลือกรหัสปลา", d:"เลือกตัวที่ต้องการและจดรหัสปลา เช่น B-001" },
+      { n:"2", t:"ส่งข้อความสอบถาม", d:"กดปุ่มสอบถามใต้ตัวปลา ข้อความรหัสจะถูกเตรียมไว้ให้อัตโนมัติ" },
+      { n:"3", t:"ยืนยันยอดและชำระเงิน", d:"ตรวจสอบยอดรวมและค่าจัดส่ง แล้วชำระเงินเพื่อล็อกตัวปลา" },
+      { n:"4", t:"แพ็กและแจ้งเลขติดตาม", d:"แพ็กอย่างเหมาะสมตามรอบจัดส่ง พร้อมแจ้งเลขพัสดุให้ติดตาม" }
+    ],
+    policyTitle: "นโยบายการจอง การจัดส่ง และการเคลม",
+    policySub: "กรุณาปรับรายละเอียดในวงเล็บ [...] ให้ตรงกับเงื่อนไขจริงของทางร้านก่อนเผยแพร่",
+    policies: [
+      { t:"การจองสินค้า", d:"สำรองสิทธิ์ได้ [X] ชั่วโมง หากไม่ชำระเงินตามกำหนด สถานะจะกลับเป็นว่าง" },
+      { t:"การจัดส่ง", d:"ในประเทศจัดส่งผ่าน [ชื่อขนส่ง] • ต่างประเทศจัดส่งตามรอบและเงื่อนไข [Transhipper / ปลายทาง]" },
+      { t:"การรับประกันและการเคลม", d:"หากเกิดความเสียหายระหว่างขนส่ง กรุณาแจ้งภายใน [X] ชั่วโมงพร้อมคลิปวิดีโอต่อเนื่องขณะเปิดกล่อง" }
+    ],
+    contactTitle: "ติดต่อสอบถามและสั่งซื้อ",
+    contactSub: "สอบถามราคา ขอดูคลิปเพิ่มเติม หรือแจ้งประเทศและพื้นที่ปลายทางเพื่อตรวจสอบการจัดส่ง",
+    hoursPrefix: "เวลาทำการ: ",
+    addrPrefix: "ที่ตั้ง / พื้นที่: ",
+    footerNote: "ข้อมูลปลาและราคาในหน้านี้เป็นตัวอย่าง กรุณาแก้ไขก่อนใช้งานจริง",
+    statusMap: { "ว่าง":"ว่าง", "จอง":"จองแล้ว", "ขายแล้ว":"ขายแล้ว" },
+    dtTail: "สายพันธุ์หาง", dtColor: "สี", dtSex: "เพศ", dtSize: "ขนาด",
+    lineMsg: f => `สวัสดีครับ สนใจสอบถามปลากัดรหัส ${f.id} (${f.name}) ราคา ฿${f.price.toLocaleString("th-TH")} ครับ`
+  },
+  en: {
+    navFish: "Collection",
+    navOrder: "How to Order",
+    navPolicy: "Policies",
+    navContact: "Contact",
+    lineCta: "Chat on LINE",
+    heroChip: "CURATED ORNAMENTAL BETTA • DOMESTIC & EXPORT",
+    heroH1: "Curated Betta Fish<br><em>Verified Before Inquiry</em>",
+    heroSubLead: "คัดสรรปลากัดคุณภาพ • ตรวจสอบรูปและคลิปก่อนตัดสินใจ",
+    heroDesc: "Every fish is individually selected with clear photos and videos prior to purchase.",
+    heroDescSub: "Direct inquiries welcome for both domestic delivery and international export orders.",
+    browseCta: "Browse Collection",
+    contactCta: "Contact Us",
+    tr1: "Photo & video verification before purchase",
+    tr2: "Individually selected & conditioned",
+    tr3: "Direct support via LINE & WhatsApp",
+    hint: "Tap to feed",
+    fishTitle: "Available Collection",
+    fishSub: "Each betta is a one-of-a-kind specimen. Status is updated once reserved or sold.",
+    allLabel: "All",
+    allColor: "All Colors",
+    allStatus: "All Statuses",
+    unitCount: "fish",
+    empty: "No fish match the selected filter. Reset filters or message us with your preferred traits.",
+    askBtn: "Inquire",
+    queueBtn: "Waitlist",
+    soldBtn: "Sold",
+    orderTitle: "Ordering Process",
+    orderSub: "Simple steps to confirm availability, shipping, and payment",
+    steps: [
+      { n:"1", t:"Select Betta Code", d:"Browse the collection and note the fish ID, e.g. B-001." },
+      { n:"2", t:"Send Inquiry", d:"Click Inquire on the listing to open chat with the fish ID pre-filled." },
+      { n:"3", t:"Confirm & Pay", d:"Confirm shipping destination and total amount to lock your reservation." },
+      { n:"4", t:"Packing & Dispatch", d:"Packed securely for transit with tracking details provided upon dispatch." }
+    ],
+    policyTitle: "Reservation, Shipping & DOA Policy",
+    policySub: "Update bracketed details [...] to match your farm's official terms before publishing.",
+    policies: [
+      { t:"Reservation", d:"Reservations are held for [X] hours. Unpaid items return to available status." },
+      { t:"Shipping", d:"Domestic courier: [Courier Name] • International export via [Transhipper / Destination schedule]." },
+      { t:"DOA & Claims", d:"For transit issues, report within [X] hours with an unedited unboxing video showing the sealed bag." }
+    ],
+    contactTitle: "Contact & Direct Inquiry",
+    contactSub: "Request additional photos/videos or share your destination country/province for shipping details.",
+    hoursPrefix: "Hours: ",
+    addrPrefix: "Location: ",
+    footerNote: "Sample fish listings and prices shown for demonstration. Please update before live use.",
+    statusMap: { "ว่าง":"Available", "จอง":"Reserved", "ขายแล้ว":"Sold" },
+    dtTail: "Tail Type", dtColor: "Color", dtSex: "Sex", dtSize: "Size",
+    lineMsg: f => `Hello, I would like to inquire about Betta ID ${f.id} (${f.nameEn || f.name}) - THB ${f.price.toLocaleString("en-US")}.`
+  }
+};
 
-        // สลับสีปุ่ม TH / EN
-        const btnTh = document.getElementById('lang-btn-th');
-        const btnEn = document.getElementById('lang-btn-en');
-        if (lang === 'th') {
-            btnTh.className = 'px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 transition-all cursor-pointer';
-            btnEn.className = 'px-2.5 py-1.5 rounded-lg text-blue-200 hover:text-white transition-all cursor-pointer';
-        } else {
-            btnEn.className = 'px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 transition-all cursor-pointer';
-            btnTh.className = 'px-2.5 py-1.5 rounded-lg text-blue-200 hover:text-white transition-all cursor-pointer';
-        }
+let LANG = "th";
+const $ = s => document.querySelector(s);
+const T = () => I18N[LANG];
+const lineUrl = t => "https://line.me/R/oaMessage/" + encodeURIComponent(SHOP.line) + "/?" + encodeURIComponent(t || (LANG === "en" ? "Hello, I would like to inquire about your betta fish." : "สวัสดีครับ สอบถามข้อมูลปลากัดครับ"));
 
-        // อัปเดตข้อความที่มี data-i18n
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (t[key]) el.innerHTML = t[key];
-        });
+const TAILS = {
+  "ฮาล์ฟมูน":   "M112 75 C150 8,196 22,198 75 C196 128,150 142,112 75Z",
+  "คราวน์เทล":  "M112 75 L192 18 L172 48 L198 40 L174 68 L200 75 L174 82 L198 110 L172 102 L192 132Z",
+  "ดับเบิลเทล": "M112 75 C140 18,185 6,192 44 C172 56,150 66,112 75 C150 84,172 94,192 106 C185 144,140 132,112 75Z",
+  "พลาคัด":     "M112 75 C135 48,166 54,170 75 C166 96,135 102,112 75Z"
+};
 
-        // อัปเดตค่าจาก SHOP_CONFIG ตามภาษา
-        document.getElementById('nav-tagline').textContent = SHOP_CONFIG.tagline[lang];
-        document.getElementById('shipping-fee-display').textContent = SHOP_CONFIG.shippingFeeText[lang];
-        document.getElementById('contact-hours').textContent = SHOP_CONFIG.openHours[lang];
-        document.getElementById('contact-location').textContent = SHOP_CONFIG.farmLocation[lang];
+function fishTitle(f){ return LANG === "en" ? (f.nameEn || f.name) : f.name; }
+function fishTail(f){ return LANG === "en" ? (f.tailEn || f.tail) : f.tail; }
+function fishColor(f){ return LANG === "en" ? (f.colorEn || f.color) : f.color; }
+function fishSex(f){ return LANG === "en" ? (f.sexEn || f.sex) : f.sex; }
+function fishSize(f){ return LANG === "en" ? (f.sizeEn || f.size) : f.size; }
+function statusText(st){ return T().statusMap[st] || st; }
 
-        // วาดการ์ดปลาและปุ่มกรองใหม่ตามภาษา
-        renderHomeSamples();
-        renderStrainFilters();
-        renderAllStrains();
-    }
+function fishSVG(f, big){
+  const g = "g" + f.id.replace(/\W/g,"") + (big ? "h" : "");
+  return `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${fishTitle(f)}">
+  <defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${f.c1}"/><stop offset="1" stop-color="${f.c2}"/></linearGradient>
+  <radialGradient id="${g}w" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#1b7da0" stop-opacity=".55"/><stop offset="1" stop-color="#0a2f45" stop-opacity="0"/></radialGradient></defs>
+  ${big ? "" : `<rect width="220" height="150" fill="url(#${g}w)"/>
+  <g opacity=".5" fill="#fff"><circle cx="30" cy="30" r="3"/><circle cx="42" cy="52" r="2"/><circle cx="190" cy="120" r="3"/></g>`}
+  <path class="tl" d="${TAILS[f.tail] || TAILS["ฮาล์ฟมูน"]}" fill="url(#${g})" opacity=".92"/>
+  <path d="M68 58 C72 26,102 28,108 60Z" fill="${f.c2}" opacity=".9"/>
+  <path d="M72 92 C58 128,96 130,102 94Z" fill="${f.c2}" opacity=".85"/>
+  <ellipse cx="82" cy="75" rx="40" ry="21" fill="url(#${g})"/>
+  <path d="M44 74 Q60 64 74 70" stroke="#fff" stroke-opacity=".35" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="58" cy="70" r="5" fill="#fff"/><circle cx="57" cy="70" r="2.6" fill="#0b2a3c"/></svg>`;
+}
 
-    // โหลดค่าเริ่มต้น
-    document.getElementById('nav-shop-name').textContent = SHOP_CONFIG.shopName;
-    document.getElementById('nav-line-btn').href = SHOP_CONFIG.lineUrl;
-    document.getElementById('footer-shop-name').textContent = SHOP_CONFIG.shopName;
-    document.getElementById('total-fish-count').textContent = SHOP_CONFIG.fishList.length;
-    document.getElementById('contact-line-id').textContent = SHOP_CONFIG.lineIdDisplay;
-    document.getElementById('contact-big-line-btn').href = SHOP_CONFIG.lineUrl;
-    document.getElementById('contact-fb-name').textContent = SHOP_CONFIG.facebookName;
+function heroScene(){
+  const P = (f, x, y, w, flip, d) => {
+    const h = w * 150 / 220, svg = fishSVG(f, true).replace("<svg ", `<svg width="${w}" height="${h}" style="overflow:visible" `);
+    return `<g class="bob" style="animation-delay:${d}s"><g transform="translate(${flip ? x + w : x} ${y}) ${flip ? "scale(-1 1)" : ""}">${svg}</g></g>`;
+  };
+  const rays = [[70,.08],[200,.05],[340,.09],[470,.05]].map(([x,o]) => `<polygon points="${x},0 ${x+55},0 ${x+170},440 ${x-70},440" fill="#fff" opacity="${o}"/>`).join("");
+  const bub = [[60,400,6,0],[130,420,4,2],[520,410,7,3],[560,430,4,5],[300,425,5,1]].map(([x,y,r,d]) => `<circle class="bub2" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" style="animation-delay:${d}s"/>`).join("");
+  return `<svg viewBox="0 0 600 440" role="img" aria-label="Betta tank">
+  <defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5f7c"/><stop offset=".6" stop-color="#0b2a3c"/><stop offset="1" stop-color="#06121a"/></linearGradient></defs>
+  <rect width="600" height="440" fill="url(#hw)"/>${rays}
+  <path d="M40 440 C28 380,56 345,42 300 C78 350,74 400,92 440Z" fill="#0f4a3c" opacity=".9"/>
+  <path d="M70 440 C70 395,100 370,96 330 C124 375,112 410,120 440Z" fill="#14604b" opacity=".85"/>
+  <path d="M520 440 C512 390,540 360,530 320 C562 365,556 405,570 440Z" fill="#0f4a3c" opacity=".9"/>
+  <path d="M0 412 C150 392,300 428,450 406 C520 396,570 412,600 406 L600 440 L0 440Z" fill="#2a2a22"/>
+  ${P({id:"H2",tail:"คราวน์เทล",c1:"#1e40af",c2:"#7dd3fc",name:"Crowntail"},14,250,190,true,1.5)}
+  ${bub}</svg>`;
+}
 
-    function switchPage(pageName) {
-        document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
-        const target = document.getElementById(`page-${pageName}`);
-        if (target) target.classList.remove('hidden');
-
-        document.querySelectorAll('.nav-tab').forEach(btn => {
-            if (btn.id === `tab-${pageName}`) {
-                btn.className = 'nav-tab px-5 py-2 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 shadow-sm';
-            } else {
-                btn.className = 'nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-blue-100 hover:text-white hover:bg-blue-800/60 cursor-pointer';
-            }
-        });
-
-        document.querySelectorAll('.mob-nav-tab').forEach(btn => {
-            if (btn.id === `mob-tab-${pageName}`) {
-                btn.className = 'mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-bold text-center transition-all bg-amber-400 text-slate-950';
-            } else {
-                btn.className = 'mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-blue-900/70 text-blue-100';
-            }
-        });
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function getStatusStyle(status) {
-        if (status === 'จองแล้ว') return 'bg-slate-200 text-slate-600';
-        if (status === 'เกรดประกวด') return 'bg-gradient-to-r from-amber-300 to-yellow-300 text-slate-950';
-        return 'bg-emerald-500 text-white';
-    }
-
-    function createFishCardHTML(fish) {
-        const t = I18N[currentLang];
-        const isSold = fish.status === 'จองแล้ว';
-        const statusLabel = t.statusMap[fish.status] || fish.status;
-        const ageText = currentLang === 'th' ? `อายุ ${fish.age}` : `Age ${fish.ageEn || fish.age}`;
-        const sizeText = currentLang === 'th' ? `ขนาด ${fish.size}` : `Size ${fish.sizeEn || fish.size}`;
-        const subName = currentLang === 'th' ? fish.thaiName : `${fish.category} • ${fish.genderEn || 'Male'}`;
-
-        return `
-            <article class="betta-card bg-white rounded-3xl border border-blue-200/80 overflow-hidden shadow-sm flex flex-col group">
-                <div onclick="openFishModal('${fish.id}')" class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer">
-                    <img 
-                        src="${fish.image}" 
-                        alt="${fish.name}" 
-                        onerror="this.src='https://placehold.co/800x600/e2e8f0/1e3a8a?text=${fish.id}'"
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isSold ? 'opacity-60 grayscale-[35%]' : ''}"
-                    >
-                    <span class="absolute top-3.5 left-3.5 bg-slate-950/90 text-amber-300 border border-amber-400/40 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl shadow-sm">
-                        #${fish.id}
-                    </span>
-                    <span class="absolute top-3.5 right-3.5 text-xs font-bold px-3 py-1 rounded-full shadow-sm ${getStatusStyle(fish.status)}">
-                        ${statusLabel}
-                    </span>
-                    <span class="absolute bottom-3 right-3 bg-blue-950/85 text-white text-xs font-medium px-2.5 py-1 rounded-lg opacity-90 group-hover:opacity-100 shadow-xs">
-                        <i class="fa-solid fa-magnifying-glass-plus mr-1 text-amber-300"></i>${t.zoomLabel}
-                    </span>
-                </div>
-
-                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-md">${fish.category}</span>
-                            <span class="text-xs text-slate-500">${ageText} • ${sizeText}</span>
-                        </div>
-                        <h3 onclick="openFishModal('${fish.id}')" class="text-lg sm:text-xl font-bold text-slate-900 hover:text-blue-700 transition-colors cursor-pointer mt-1.5">
-                            ${fish.name}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${subName}</p>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                        <div>
-                            <span class="text-xs text-slate-400 block">${t.priceLabel}</span>
-                            <span class="text-2xl font-bold text-blue-950">฿${fish.price.toLocaleString()}</span>
-                        </div>
-
-                        ${isSold ? `
-                            <button disabled class="px-5 py-3 rounded-xl bg-slate-100 text-slate-400 text-sm font-semibold cursor-not-allowed">
-                                ${t.reservedBtn}
-                            </button>
-                        ` : `
-                            <button onclick="openFishModal('${fish.id}')" class="shine-btn px-5 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 cursor-pointer">
-                                <i class="fa-brands fa-line text-lg"></i>
-                                <span>${t.orderLineBtn}</span>
-                            </button>
-                        `}
-                    </div>
-                </div>
-            </article>
-        `;
-    }
-
-    function renderHomeSamples() {
-        const container = document.getElementById('home-sample-grid');
-        const samples = SHOP_CONFIG.fishList.slice(0, 4);
-        container.innerHTML = samples.map(fish => createFishCardHTML(fish)).join('');
-    }
-
-    function renderStrainFilters() {
-        const t = I18N[currentLang];
-        const categories = ['ALL', ...new Set(SHOP_CONFIG.fishList.map(f => f.category))];
-        const bar = document.getElementById('strain-filter-bar');
-        bar.innerHTML = categories.map(cat => {
-            const count = cat === 'ALL' 
-                ? SHOP_CONFIG.fishList.length 
-                : SHOP_CONFIG.fishList.filter(f => f.category === cat).length;
-            const active = selectedCategory === cat;
-            const label = cat === 'ALL' ? t.filterAll : cat;
-            return `
-                <button onclick="filterStrains('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    active 
-                        ? 'bg-gradient-to-r from-blue-900 to-indigo-900 text-white shadow-sm' 
-                        : 'bg-blue-50 text-slate-700 hover:bg-blue-100 hover:text-blue-950'
-                }">
-                    ${label} (${count})
-                </button>
-            `;
-        }).join('');
-    }
-
-    function filterStrains(cat) {
-        selectedCategory = cat;
-        renderStrainFilters();
-        renderAllStrains();
-    }
-
-    function renderAllStrains() {
-        const grid = document.getElementById('all-strains-grid');
-        const list = selectedCategory === 'ALL'
-            ? SHOP_CONFIG.fishList
-            : SHOP_CONFIG.fishList.filter(f => f.category === selectedCategory);
-        grid.innerHTML = list.map(fish => createFishCardHTML(fish)).join('');
-    }
-
-    function openFishModal(id) {
-        const fish = SHOP_CONFIG.fishList.find(f => f.id === id);
-        if (!fish) return;
-        const t = I18N[currentLang];
-
-        document.getElementById('modal-id-badge').textContent = `#${fish.id}`;
-        document.getElementById('modal-title').textContent = fish.name;
-        document.getElementById('modal-img').src = fish.image;
-        document.getElementById('modal-category').textContent = fish.category;
-        document.getElementById('modal-thai-name').textContent = currentLang === 'th' ? fish.thaiName : `${fish.name} (${fish.thaiName})`;
-        document.getElementById('modal-price').textContent = `฿${fish.price.toLocaleString()}`;
-        document.getElementById('modal-gender').textContent = currentLang === 'th' ? fish.gender : (fish.genderEn || fish.gender);
-        document.getElementById('modal-age').textContent = currentLang === 'th' ? fish.age : (fish.ageEn || fish.age);
-        document.getElementById('modal-size').textContent = currentLang === 'th' ? fish.size : (fish.sizeEn || fish.size);
-        document.getElementById('modal-desc').textContent = currentLang === 'th' ? fish.desc : (fish.descEn || fish.desc);
-
-        const statusBadge = document.getElementById('modal-status-badge');
-        statusBadge.textContent = t.statusMap[fish.status] || fish.status;
-        statusBadge.className = `absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${getStatusStyle(fish.status)}`;
-
-        const isSold = fish.status === 'จองแล้ว';
-        const orderBox = document.getElementById('modal-order-box');
-        const ctaContainer = document.getElementById('modal-cta-container');
-
-        if (isSold) {
-            orderBox.classList.add('hidden');
-            ctaContainer.innerHTML = `
-                <a href="${SHOP_CONFIG.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-semibold text-sm flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-line text-[#06C755] text-xl"></i>
-                    <span>${t.askSimilarBtn}</span>
-                </a>
-            `;
-        } else {
-            orderBox.classList.remove('hidden');
-            const msg = currentLang === 'th'
-                ? `สวัสดีครับ สนใจสั่งซื้อปลากัด\n• รหัส: #${fish.id}\n• สายพันธุ์: ${fish.name}\n• ราคา: ${fish.price.toLocaleString()} บาท\nยังว่างอยู่ไหมครับ?`
-                : `Hello! I would like to inquire/order this Betta:\n• ID: #${fish.id}\n• Strain: ${fish.name}\n• Price: ${fish.price.toLocaleString()} THB\nIs this fish still available?`;
-            document.getElementById('modal-message-textarea').value = msg;
-
-            ctaContainer.innerHTML = `
-                <a href="${SHOP_CONFIG.lineUrl}" target="_blank" rel="noopener noreferrer" onclick="copyOrderText()" class="shine-btn w-full py-3.5 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-all">
-                    <i class="fa-brands fa-line text-xl"></i>
-                    <span>${t.copyAndOpenLineBtn}</span>
-                </a>
-            `;
-        }
-
-        const modal = document.getElementById('fish-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-    }
-
-    function closeFishModal() {
-        const modal = document.getElementById('fish-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-    }
-
-    function copyTextToClipboard(text, toastMessage) {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        tempInput.setSelectionRange(0, 99999);
-        try {
-            document.execCommand('copy');
-            showToast(toastMessage);
-        } catch (err) {
-            console.error('Copy failed', err);
-        }
-        document.body.removeChild(tempInput);
-    }
-
-    function copyOrderText() {
-        const text = document.getElementById('modal-message-textarea').value;
-        copyTextToClipboard(text, I18N[currentLang].toastOrderCopied);
-    }
-
-    function copyLineId() {
-        const msg = I18N[currentLang].toastLineCopied.replace('{id}', SHOP_CONFIG.lineIdDisplay);
-        copyTextToClipboard(SHOP_CONFIG.lineIdDisplay, msg);
-    }
-
-    function showToast(message) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toast-text').textContent = message;
-        toast.classList.remove('opacity-0');
-        setTimeout(() => toast.classList.add('opacity-0'), 3000);
-    }
-
-    document.getElementById('fish-modal').addEventListener('click', function(e) {
-        if (e.target === this) closeFishModal();
+function initTank(){
+  const box = $("#heroArt");
+  box.innerHTML = `<div class="tank" id="tank">${heroScene()}<div class="hint" id="hint">${T().hint}</div></div>`;
+  const tank = $("#tank"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FS = [
+    {id:"H1",name:"Crimson",tail:"ฮาล์ฟมูน",c1:"#b3121f",c2:"#f4c06b",k:.32,cur:1},
+    {id:"H2",name:"Indigo",tail:"คราวน์เทล",c1:"#1e40af",c2:"#7dd3fc",k:.22,cur:1},
+    {id:"H3",name:"Violet",tail:"ดับเบิลเทล",c1:"#6d28d9",c2:"#f0abfc",k:.19,cur:0},
+    {id:"H4",name:"Gold",tail:"พลาคัด",c1:"#ca8a04",c2:"#fde047",k:.15,cur:1}
+  ];
+  let W = 0, H = 0, run = false, last = 0, ptr = null;
+  const pellets = [];
+  const fish = FS.map(f => {
+    const el = document.createElement("div"); el.className = "fz"; el.innerHTML = `<div class="fi">${fishSVG(f, true)}</div>`; tank.appendChild(el);
+    return { f, el, fi: el.firstChild, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, w: 0, h: 0, sp: 0, dir: 1 };
+  });
+  const pick = o => { o.tx = Math.random() * (W - o.w); o.ty = H * .08 + Math.random() * (H * .62 - o.h); };
+  function size(){
+    const r = tank.getBoundingClientRect(); W = r.width; H = r.height;
+    fish.forEach((o, i) => {
+      o.w = W * o.f.k; o.h = o.w * 150 / 220; o.el.style.width = o.w + "px"; o.el.style.height = o.h + "px";
+      o.ox = Math.cos(i * 2.1) * W * (.13 + .03 * i); o.oy = Math.sin(i * 2.1) * H * (.15 + .03 * i);
+      if (!o.sp) { o.x = W * (.1 + .2 * i); o.y = H * (.12 + .15 * i); o.sp = W * (.09 + .025 * i); pick(o); }
     });
-
-    window.addEventListener('DOMContentLoaded', () => {
-        setLanguage('th');
+  }
+  const pop = (x, y) => { const e = document.createElement("i"); e.className = "pop"; e.style.left = x + "px"; e.style.top = y + "px"; tank.appendChild(e); setTimeout(() => e.remove(), 650); };
+  function tick(t){
+    if (!run) return; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    pellets.forEach(p => p.y += 38 * dt);
+    fish.forEach(o => {
+      let tx = o.tx, ty = o.ty, food = null, best = 1e9;
+      pellets.forEach(p => { const d = Math.hypot(p.x - o.x - o.w / 2, p.y - o.y - o.h / 2); if (d < best) { best = d; food = p; } });
+      if (food) { tx = food.x - o.w / 2; ty = food.y - o.h / 2; if (best < o.w * .38) { food.dead = 1; pop(food.x, food.y); } }
+      else if (ptr && o.f.cur) { tx = ptr.x + o.ox - o.w / 2; ty = ptr.y + o.oy - o.h / 2; }
+      else if (Math.hypot(tx - o.x, ty - o.y) < 30) pick(o);
+      const dx = tx - o.x, dy = ty - o.y, d = Math.hypot(dx, dy) || 1, s = (food ? 2.4 : 1) * o.sp * (d < 50 ? d / 50 : 1);
+      o.vx += (dx / d * s - o.vx) * .06; o.vy += (dy / d * s - o.vy) * .06;
+      o.x = Math.max(0, Math.min(W - o.w, o.x + o.vx * dt)); o.y = Math.max(0, Math.min(H * .8 - o.h, o.y + o.vy * dt));
+      if (o.vx > 3) o.dir = -1; else if (o.vx < -3) o.dir = 1;
+      const tilt = Math.atan2(o.vy, Math.abs(o.vx) + 1) * 57.3 * .5;
+      o.el.style.transform = `translate(${o.x}px,${o.y}px)`; o.fi.style.transform = `scaleX(${o.dir}) rotate(${-tilt}deg)`;
     });
+    for (let i = pellets.length - 1; i >= 0; i--) {
+      const p = pellets[i]; p.el.style.transform = `translate(${p.x}px,${p.y}px)`;
+      if (p.dead || p.y > H * .92) { p.el.remove(); pellets.splice(i, 1); }
+    }
+    requestAnimationFrame(tick);
+  }
+  const rel = e => { const r = tank.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  tank.addEventListener("pointermove", e => { if (e.pointerType !== "touch") ptr = rel(e); });
+  tank.addEventListener("pointerleave", () => ptr = null);
+  tank.addEventListener("pointerdown", e => {
+    if (pellets.length > 14) return;
+    const q = rel(e), el = document.createElement("i"); el.className = "pel"; tank.appendChild(el);
+    pellets.push({ x: q.x, y: q.y, el });
+    const h = $("#hint"); if (h) h.style.opacity = 0;
+    if (!run && !still) { run = true; last = performance.now(); requestAnimationFrame(tick); }
+  });
+  size(); addEventListener("resize", size);
+  if (still) { run = true; tick(0); run = false; return; }
+  new IntersectionObserver(es => {
+    const v = es[0].isIntersecting;
+    if (v && !run) { run = true; last = performance.now(); requestAnimationFrame(tick); }
+    else if (!v) run = false;
+  }).observe(tank);
+}
+
+let LIST = [], cur = 0;
+function reveal(){
+  const io = window._io || (window._io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el);
+    setTimeout(() => { el.classList.add("in"); setTimeout(() => el.classList.remove("rv", "in"), 900); }, el._d || 0);
+  }), { threshold: .12 }));
+  document.querySelectorAll(".card:not(.seen),.step:not(.seen),.pol:not(.seen),.contact:not(.seen),.sub:not(.seen),h2:not(.seen)").forEach((el, i) => {
+    el.classList.add("seen", "rv"); el._d = (i % 4) * 70; io.observe(el);
+  });
+}
+
+function openFish(i){
+  cur = i;
+  const f = LIST[i];
+  const digits = (SHOP.whatsapp || "").replace(/\D/g, "");
+  const msg = T().lineMsg(f);
+  const title = fishTitle(f);
+  let m = $("#modal");
+  if (!m) {
+    m = document.createElement("div"); m.id = "modal"; m.className = "modal"; document.body.appendChild(m);
+    m.addEventListener("click", e => {
+      const n = e.target.closest("[data-n]");
+      if (e.target === m || e.target.closest("[data-x]")) closeFish();
+      else if (n) openFish((cur + +n.dataset.n + LIST.length) % LIST.length);
+    });
+  }
+  m.innerHTML = `<div class="mbox" role="dialog" aria-label="${title}">
+    <button class="mx" data-x aria-label="Close">×</button>
+    <button class="mn l" data-n="-1" aria-label="Previous">‹</button>
+    <button class="mn r" data-n="1" aria-label="Next">›</button>
+    <div class="mart">${f.img ? `<img src="${f.img}" alt="${title}">` : fishSVG(f)}</div>
+    <div class="mbody">
+      <span class="tag st ${f.status}" style="position:static">${statusText(f.status)}</span>
+      <span class="mcode">${f.id}</span>
+      <h3>${title}</h3>
+      <dl>
+        <dt>${T().dtTail}</dt><dd>${fishTail(f)}</dd>
+        <dt>${T().dtColor}</dt><dd>${fishColor(f)}</dd>
+        <dt>${T().dtSex}</dt><dd>${fishSex(f)}</dd>
+        <dt>${T().dtSize}</dt><dd>${fishSize(f)}</dd>
+      </dl>
+      <div class="mprice">฿${f.price.toLocaleString("th-TH")}</div>
+      <div class="macts">${f.status === "ขายแล้ว"
+        ? `<span class="btn off">${T().soldBtn}</span>`
+        : `<a class="btn line" target="_blank" rel="noopener" href="${lineUrl(msg)}">${T().lineCta}</a>` + (digits ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${digits}?text=${encodeURIComponent(msg)}">WhatsApp</a>` : "")}</div>
+    </div>
+  </div>`;
+  m.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeFish(){ const m = $("#modal"); if (m) { m.classList.remove("open"); document.body.style.overflow = ""; } }
+
+document.addEventListener("keydown", e => {
+  const m = $("#modal"); if (!m || !m.classList.contains("open")) return;
+  if (e.key === "Escape") closeFish();
+  if (e.key === "ArrowRight") openFish((cur + 1) % LIST.length);
+  if (e.key === "ArrowLeft") openFish((cur - 1 + LIST.length) % LIST.length);
+});
+
+$("#grid").addEventListener("click", e => { if (e.target.closest("a")) return; const c = e.target.closest(".card"); if (c) openFish(+c.dataset.i); });
+$("#grid").addEventListener("pointermove", e => {
+  const c = e.target.closest(".card"); if (!c || e.pointerType === "touch") return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 10 + "deg");
+  c.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 10 + "deg");
+});
+$("#grid").addEventListener("pointerout", e => {
+  const c = e.target.closest(".card");
+  if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); }
+});
+
+let tail = "ทั้งหมด", color = "ทั้งหมด", status = "ทั้งหมด";
+
+function renderFilters(){
+  const rawTails = [...new Set(FISH.map(f => f.tail))];
+  const rawColors = [...new Set(FISH.map(f => f.color))];
+  const tailLabel = t => {
+    if (t === "ทั้งหมด") return T().allLabel;
+    const sample = FISH.find(f => f.tail === t);
+    return sample ? fishTail(sample) : t;
+  };
+  const colorLabel = c => {
+    if (c === "ทั้งหมด") return T().allColor;
+    const sample = FISH.find(f => f.color === c);
+    return sample ? fishColor(sample) : c;
+  };
+  $("#filters").innerHTML =
+    ["ทั้งหมด", ...rawTails].map(t => `<button class="pill ${t===tail?"on":""}" data-t="${t}">${tailLabel(t)}</button>`).join("") +
+    `<select id="selColor" aria-label="Color filter">${["ทั้งหมด", ...rawColors].map(c => `<option value="${c}" ${c===color?"selected":""}>${colorLabel(c)}</option>`).join("")}</select>` +
+    `<select id="selStatus" aria-label="Status filter">${["ทั้งหมด","ว่าง","จอง","ขายแล้ว"].map(s => `<option value="${s}" ${s===status?"selected":""}>${s==="ทั้งหมด"?T().allStatus:statusText(s)}</option>`).join("")}</select>` +
+    `<span class="count" id="count"></span>`;
+  document.querySelectorAll(".pill").forEach(b => b.onclick = () => { tail = b.dataset.t; render(); });
+  $("#selColor").onchange = e => { color = e.target.value; render(); };
+  $("#selStatus").onchange = e => { status = e.target.value; render(); };
+}
+
+function renderStepsAndPolicy(){
+  $("#stepsGrid").innerHTML = T().steps.map(s => `<div class="step"><b>${s.n}</b><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
+  $("#policyGrid").innerHTML = T().policies.map(p => `<div class="pol"><h3>${p.t}</h3><p>${p.d}</p></div>`).join("");
+}
+
+function renderContacts(){
+  const C = [
+    ["#06c755", lineUrl(), "LINE " + SHOP.line],
+    ["#0e1b26", SHOP.phone && "tel:" + SHOP.phone.replace(/\D/g,""), (LANG === "en" ? "Tel " : "โทร ") + SHOP.phone],
+    ["#25d366", SHOP.whatsapp && "https://wa.me/" + SHOP.whatsapp.replace(/\D/g,""), "WhatsApp"],
+    ["#1877f2", SHOP.facebook, "Facebook"],
+    ["#c13584", SHOP.instagram, "Instagram"],
+    ["#111", SHOP.tiktok, "TikTok"]
+  ];
+  $("#chan").innerHTML = C.filter(c => c[1]).map(c => `<a class="chbtn" style="background:${c[0]}" href="${c[1]}" target="_blank" rel="noopener">${c[2]}</a>`).join("");
+  const hours = LANG === "en" ? SHOP.hoursEn : SHOP.hoursTh;
+  const addr = LANG === "en" ? SHOP.addressEn : SHOP.addressTh;
+  $("#info").innerHTML = [hours && T().hoursPrefix + hours, addr && T().addrPrefix + addr].filter(Boolean).map(t => `<div>${t}</div>`).join("");
+}
+
+function applyStaticLang(){
+  document.documentElement.lang = LANG;
+  $("#btnTH").classList.toggle("on", LANG === "th");
+  $("#btnEN").classList.toggle("on", LANG === "en");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (T()[k]) el.textContent = T()[k];
+  });
+  $("#heroH1").innerHTML = T().heroH1;
+  $("#heroSubLead").textContent = T().heroSubLead;
+  $("#heroDesc").innerHTML = `${T().heroDesc}<span class="sub-en">${T().heroDescSub}</span>`;
+  $("#tr1").textContent = T().tr1;
+  $("#tr2").textContent = T().tr2;
+  $("#tr3").textContent = T().tr3;
+  $("#footerNote").textContent = T().footerNote;
+  const hint = $("#hint");
+  if (hint) hint.textContent = T().hint;
+  $("#navLine").href = $("#floatLine").href = lineUrl();
+  renderStepsAndPolicy();
+  renderContacts();
+}
+
+function render(){
+  renderFilters();
+  setTimeout(reveal, 0);
+  const order = { "ว่าง":0, "จอง":1, "ขายแล้ว":2 };
+  const list = FISH.filter(f => (tail==="ทั้งหมด"||f.tail===tail) && (color==="ทั้งหมด"||f.color===color) && (status==="ทั้งหมด"||f.status===status))
+    .sort((a,b) => order[a.status] - order[b.status]);
+  $("#count").textContent = `${list.length} ${T().unitCount}`;
+  LIST = list;
+  $("#grid").innerHTML = list.length ? list.map((f, i) => {
+    const title = fishTitle(f);
+    const meta = `${fishTail(f)} • ${fishColor(f)} • ${fishSex(f)} • ${fishSize(f)}`;
+    const ctaLabel = f.status === "จอง" ? T().queueBtn : T().askBtn;
+    return `
+      <article class="card ${f.status==="ขายแล้ว"?"sold":""}" data-i="${i}">
+        <div class="art">${f.img ? `<img src="${f.img}" alt="${title}" loading="lazy">` : fishSVG(f)}
+          <span class="tag code">${f.id}</span><span class="tag st ${f.status}">${statusText(f.status)}</span></div>
+        <div class="body">
+          <h3>${title}</h3>
+          <div class="meta">${meta}</div>
+          <div class="row">
+            <div class="price">฿${f.price.toLocaleString("th-TH")}</div>
+            ${f.status==="ขายแล้ว"
+              ? `<span class="ask off">${T().soldBtn}</span>`
+              : `<a class="ask" target="_blank" rel="noopener" href="${lineUrl(T().lineMsg(f))}">${ctaLabel}</a>`}
+          </div>
+        </div>
+      </article>`;
+  }).join("") : `<div class="empty">${T().empty}</div>`;
+}
+
+function setLang(l){
+  LANG = l;
+  applyStaticLang();
+  render();
+}
+
+$("#shopName").textContent = $("#shopName2").textContent = SHOP.name;
+$("#yr").textContent = new Date().getFullYear();
+initTank();
+applyStaticLang();
+render();
 </script>
 </body>
 </html>
